@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Le Hub PoE2</title>
+<meta name="description" content="Outils Path of Exile 2 : regex, boss et drops, farm, craft, prix du marché.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Roboto+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dfe4ef,#14172a);--card:light-dark(#fff,#1e2238);--ink:light-dark(#1b1f33,#e9ebf5);--soft:light-dark(#4b5270,#b3b9d2);--mix:light-dark(#fff,#1a1e33);--up:light-dark(#14663a,#7fd8a0);--down:light-dark(#a3211a,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:176px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+[hidden]{display:none!important}
+#cote{position:fixed;inset:0 auto 0 0;width:248px;z-index:5;overflow-y:auto;background:#171a2b;color:#d5daea;padding:18px 12px 24px;scrollbar-width:thin;scrollbar-color:#353b58 transparent}
+#marque{display:block;margin:0 8px 14px;font-size:25px;line-height:1.05;font-weight:800;color:#f2c14e;text-decoration:none}
+#cote a,#cote button{display:flex;align-items:center;width:100%;min-height:40px;padding:0 12px;border:0;border-radius:6px;background:none;color:#e4e8f5;font:700 17px "Alegreya Sans",system-ui,sans-serif;text-align:left;text-decoration:none;cursor:pointer}
+#cote #marque{font-size:25px;padding:0;margin-bottom:10px;width:auto;color:#f2c14e}
+#cote a:hover,#cote button:hover{background:#272c45}
+#cote a[aria-current]{background:#f2c14e;color:#1e2235}
+#cote h2{margin:18px 12px 2px;font-size:15px;font-weight:700;color:#98a1c4}
+#cote #liens a{font-weight:500;min-height:36px}
+#cote a img{width:28px;height:28px;object-fit:contain;flex:none;margin-right:10px}
+#cote #liens a{min-height:46px;line-height:1.1}#cote #liens small{display:block;font-size:14px;font-weight:400;color:#a7afce}#cote #liens b{font-weight:700}
+.puce{width:14px;height:14px;border-radius:50%;margin:0 17px 0 7px;flex:none}
+.lettre{width:28px;height:28px;border-radius:6px;background:#353b58;color:#f2c14e;display:grid;place-items:center;font-weight:800;flex:none;margin-right:10px}
+#cote .plus{color:#f2c14e;font-weight:500}
+#cote .lig{display:flex}#cote .lig .x{width:40px;flex:none;justify-content:center;padding:0;color:#98a1c4;font-weight:500}
+#age{margin:18px 12px 0;font-size:15px;color:#b3b9d2}
+#haut{display:none}
+#corps{margin-left:248px}
+#voile{display:none}
+.vue>header,.vue>main,.vue>footer,.vue>nav{padding-inline:max(16px,calc((100% - 1100px)/2))}
+.vue>header{background:#1e2235;color:#d5daea;padding-block:22px 16px}
+.vue h1{margin:0;font-size:36px;line-height:1.05;font-weight:800;color:#f2c14e}
+.vue>header p{margin:8px 0 0;max-width:68ch}
+.home,.cat{display:grid;gap:22px;padding-block:22px 40px}
+.home h2,.cat h2{margin:0;font-size:25px;line-height:1.15;font-weight:800}
+#v-accueil>header{display:grid;gap:14px;padding-block:20px 22px}
+#ptaux{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:22px;font-weight:700;color:#f2c14e}
+#ptaux span,#ptaux label{display:flex;align-items:center;gap:8px}#ptaux img{width:40px;height:40px;object-fit:contain}#ptaux b{font-size:32px;font-weight:800;color:#fff}
+#ptaux input{width:76px;min-height:46px;text-align:center;font:800 30px "Alegreya Sans",system-ui,sans-serif;color:#fff;background:#2b3050;border:0;border-radius:8px}
+#pq{width:100%;min-height:54px;padding:0 14px;font:500 19px "Alegreya Sans",system-ui,sans-serif;background:#fff;color:#1b1f33;border:0;border-radius:8px}#pq::placeholder{color:#5a607c;opacity:1}
+.home{gap:12px}
+#maj{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0;color:var(--soft)}#majb:disabled{opacity:.55;cursor:default}
+#pliste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#pliste>div{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:64px;padding:8px 14px;background:var(--card);border-radius:8px;line-height:1.15;font-size:18px;font-weight:700}
+#pliste.edit>div{grid-template-columns:40px minmax(0,1fr) auto 44px;padding-right:6px}
+#pliste i{width:40px;height:40px;background-image:url(img/tout.webp);background-size:960px auto}
+#pliste .p{text-align:right;font-size:24px;font-weight:800;line-height:1.05;white-space:nowrap}#pliste small{display:block;font-size:15px;line-height:1.2;color:var(--soft)}#pliste small.up{color:var(--up)}#pliste small.down{color:var(--down)}
+#pliste button{width:44px;height:44px;border:0;border-radius:6px;background:none;font:700 24px/1 "Alegreya Sans",system-ui,sans-serif;color:var(--soft);cursor:pointer}#pliste button:hover{background:var(--bg);color:var(--ink)}#pliste button.plus{background:#f2c14e;color:#1e2235}
+@media(max-width:700px){#pliste{grid-template-columns:minmax(0,1fr)}#ptaux{font-size:19px}#ptaux b{font-size:27px}}
+dialog label{display:block;font-weight:700}
+dialog input,dialog textarea,dialog select{width:100%;min-height:44px;padding:8px 12px;border:1px solid light-dark(#a9b1cc,#454d70);border-radius:6px;background:var(--bg);color:var(--ink);font:500 17px "Alegreya Sans",system-ui,sans-serif}
+.btn{min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#1e2235;color:#fff;font:700 16px "Alegreya Sans",system-ui,sans-serif;cursor:pointer}
+.btn.or{background:#f2c14e;color:#1e2235}.btn.pale{background:none;color:var(--soft)}
+.fiche{background:color-mix(in srgb,var(--c) 14%,var(--mix));border-radius:10px;padding:14px 16px}
+.fiche h2{font-size:21px}.fiche p{margin:6px 0 0;white-space:pre-line;max-width:75ch;overflow-wrap:anywhere}
+.fiche code{display:block;margin-top:8px;padding:8px 10px;border-radius:6px;background:var(--card);font:14px/1.5 "Roboto Mono",monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.fiche a{color:inherit;font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+dialog{width:min(520px,calc(100vw - 24px));border:0;border-radius:12px;background:var(--card);color:var(--ink);padding:18px}
+dialog::backdrop{background:#0b0d18b3}
+dialog h2{margin:0 0 10px;font-size:23px}dialog label{margin-top:10px}
+#coul{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+dialog #coul input{appearance:none;width:44px;height:44px;border-radius:50%;padding:0;border:3px solid transparent;cursor:pointer}dialog #coul input:checked{border-color:#f2c14e}
+#err{margin:10px 0 0;font-weight:700;color:var(--down)}
+#v-farm>nav{position:sticky;top:0;z-index:2;display:flex;gap:8px;overflow-x:auto;background:#1e2235;padding-block:8px 10px;scrollbar-width:none}
+#fmeca button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:6px;background:var(--c,#353b58);color:#fff;font:700 16px "Alegreya Sans",system-ui,sans-serif;cursor:pointer}
+#fmeca img,#strats .ft>img,.im img{filter:brightness(1.35)}#fmeca img{width:28px;height:28px;object-fit:contain}#fmeca button[aria-pressed=true]{background:#f2c14e;color:#1e2235}
+#v-farm main{padding-block:20px 40px}
+#recap{display:grid;gap:4px}
+#recap a{display:grid;grid-template-columns:112px minmax(0,1fr) 120px 150px;gap:12px;align-items:center;min-height:44px;padding-right:14px;border-radius:6px;overflow:hidden;background:color-mix(in srgb,var(--c) 15%,var(--mix));color:var(--ink);text-decoration:none}
+#recap .mc{align-self:stretch;display:flex;align-items:center;padding-left:12px;background:var(--c);color:#fff;font-weight:700}
+#recap .rb{color:var(--soft)}#recap .rg{text-align:right;font-weight:800}
+.leg{margin:10px 0;color:var(--soft);font-size:16px;max-width:85ch}
+#strats{display:grid;gap:22px;margin-top:14px}
+#strats article{border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--c) 14%,var(--mix));scroll-margin-top:-84px}
+.ft{display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--c);color:#fff}
+.ft>img{width:76px;height:76px;object-fit:contain;flex:none}.ft>div{flex:1}.ft h2{margin:0;font-size:26px;line-height:1.1;font-weight:800}.ft p{margin:3px 0 0;max-width:62ch}.ft span{font-size:15px}
+.ft dl{display:flex;flex-wrap:wrap;gap:8px;margin:0;flex:none}.ft dl div{background:#0004;border-radius:8px;padding:6px 12px}.ft dt{font-size:14px}.ft dd{margin:0;font-size:19px;font-weight:800;line-height:1.15}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.fg>div{padding:14px 16px}.fway{border-left:1px solid color-mix(in srgb,var(--c) 35%,var(--mix))}
+#strats h3{margin:0 0 6px;font-size:18px}#strats .fg h3:not(:first-child){margin-top:14px}#strats .fg p{margin:4px 0 0}
+.obj{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px}.obj+.obj{margin-top:14px}
+.im{position:relative;height:52px}.im img{width:52px;height:52px;object-fit:contain}.im i{position:absolute;right:-4px;bottom:-4px;background:#1e2235;color:#f2c14e;border-radius:5px;padding:0 6px;font-style:normal;font-weight:800;font-size:16px}
+.obj h4{margin:0 0 2px;font-size:17px}.arb{display:flex;gap:12px;align-items:center}.arb>img{width:104px;height:176px;object-fit:cover;border-radius:6px}.grl{display:grid;grid-template-columns:repeat(3,44px);gap:7px;padding:9px;border-radius:8px;background:#0c0d14}
+.grl i,.pts i{display:block;width:44px;height:44px;background:url(img/masters.webp) 0 0/528px 132px;border-radius:4px}.grl .non{opacity:.28;filter:grayscale(1)}i.cle{outline:3px solid #ffcf4d;box-shadow:0 0 12px #ffcf4d}i.fin{outline:2px dashed #cfd5ea}
+.pts{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px}.pts li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:11px;align-items:center;line-height:1.25}.pts .cle{box-shadow:none}.fort{font-weight:700}.btn.vers{display:inline-flex;align-items:center;text-decoration:none;background:var(--c)}
+.opt{margin-top:16px;padding:12px;border:2px dashed color-mix(in srgb,var(--c) 55%,var(--mix));border-radius:8px}.opt .obj{margin-top:12px}
+.uniq{color:#9a4a12}.uniq small{font-weight:400;font-size:15px;color:var(--soft)}@media(prefers-color-scheme:dark){.uniq{color:#e8924a}}
+.mods{margin:0;padding:0 0 0 18px}.mods li{margin:2px 0}.mods .cle{font-weight:800}.mods .cle::marker{color:#d99a00}
+.obj p{color:var(--soft);font-size:16px}
+.re{display:flex;gap:8px;margin-top:8px}.re code{flex:1;padding:8px 10px;border-radius:6px;background:var(--card);font:14px/1.5 "Roboto Mono",monospace;overflow-wrap:anywhere}.re .btn{flex:none;background:var(--c)}
+.floot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px 16px;border-top:1px solid color-mix(in srgb,var(--c) 35%,var(--mix))}#strats .floot h3{margin:0}.floot span{display:flex;align-items:center;gap:7px}.floot img{width:34px;height:34px;object-fit:contain}
+.fsrc{margin:0;padding:0 16px 12px;color:var(--soft);font-size:15px}.fsrc a{color:inherit}
+#mbarre{position:sticky;top:0;z-index:2;background:#1e2235;padding-block:8px 10px}.mhaut{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}#mtypes{display:flex;flex-wrap:wrap;gap:6px}
+#avue,#mvue{display:flex;border-radius:6px;overflow:hidden;background:#353b58}#avue button,#mvue button{min-height:44px;padding:0 18px;border:0;background:none;color:#fff;font:700 17px "Alegreya Sans",system-ui,sans-serif;cursor:pointer}#avue button[aria-pressed=true],#mvue button[aria-pressed=true]{background:#f2c14e;color:#1e2235}
+#aq,#mq{flex:1 1 220px;max-width:380px;min-height:44px;padding:0 12px;border:1px solid #5b638a;border-radius:6px;background:#12152a;color:#fff;font:17px "Alegreya Sans",system-ui,sans-serif}
+.mduo.un{grid-template-columns:minmax(0,760px)}
+#mtypes a{flex:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 11px;border-radius:6px;background:var(--c,#353b58);color:#fff;font-weight:700;font-size:16px;text-decoration:none}
+#mtypes a[aria-current]{background:#f2c14e;color:#1e2235}#mtypes img{width:24px;height:28px;object-fit:contain}
+#v-memo main,#v-aide main{padding-block:20px 40px}
+#abarre{position:sticky;top:0;z-index:2;background:#1e2235;padding-block:8px 10px}#abarre>div{display:flex;flex-wrap:wrap;gap:10px}
+#acorps h2{margin:0 0 6px;font-size:24px}#acorps section+section{margin-top:30px}#acorps h3{margin:20px 0 8px;font-size:19px;display:flex;align-items:center;gap:10px}#acorps h3 img{width:32px;height:32px;object-fit:contain}#acorps section>p{margin:0 0 12px;max-width:80ch}
+.tu2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.tu2>div{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:60px;padding:8px 12px;background:var(--card);border-radius:8px;line-height:1.2}
+.tu2 i{width:40px;height:40px;background-image:url(img/tout.webp);background-size:960px auto}.tu2 b{font-size:17px}.tu2 small{display:block;font-size:15px;color:var(--soft)}.tu2 .p{text-align:right;font-weight:800;font-size:18px;white-space:nowrap}.tu2.l{grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr))}
+.dang{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:8px}
+.dang label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;padding:10px 12px;background:color-mix(in srgb,var(--c) 18%,var(--card));border:1px solid color-mix(in srgb,var(--c) 45%,var(--card));border-radius:8px;cursor:pointer;line-height:1.25}
+.dang input{width:22px;height:22px;margin:0;accent-color:#c79f52}.dang b{font-size:17px}.dang small{display:block;font-size:15px;color:var(--soft);margin-top:2px}.dang label:has(:checked){border-color:#d9b469;box-shadow:inset 0 0 0 1px #d9b469}
+#areg{position:sticky;top:64px;z-index:1;padding:12px;margin-bottom:8px;background:var(--card);border:1px solid #6b5229;border-radius:8px}#areg p{margin:6px 0 0}@media(max-width:700px){#avue button{padding:0 11px;font-size:16px;white-space:nowrap}}
+#mcorps h2{margin:0 0 6px;font-size:24px}#mcorps section>p{margin:0 0 12px;max-width:80ch}#mcorps section+section{margin-top:30px}
+#mcorps table{width:100%;border-collapse:separate;border-spacing:0 4px}#mcorps thead th{text-align:left;font-weight:700;padding:4px 10px;color:var(--soft)}
+#mcorps tbody td,#mcorps tbody th{background:color-mix(in srgb,var(--c) 13%,var(--mix));padding:8px 10px;text-align:left;vertical-align:top;font-weight:400}
+.mtab tbody th{background:var(--c)!important;width:150px;border-radius:6px 0 0 6px}.mtab tbody th a{display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;text-decoration:none}.mtab tbody th img{width:34px;height:40px;object-fit:contain}
+.mtab td{width:28%}.mtab td span{display:block}.mtab td span+span{margin-top:3px}.mtab em{font-style:normal;color:var(--soft)}
+.niv{display:inline-block;min-width:36px;text-align:center;font-style:normal;font-weight:800;border-radius:5px;padding:1px 6px;background:#5c6470;color:#fff}.n82{background:#a3211a}.n81{background:#b4541a}.n80{background:#8a6000}.n75{background:#3f6b1c}
+.mduo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:start}.mduo section+section{margin-top:0!important}.mduo td:first-child,.mduo td:last-child{width:62px}.mduo small{color:var(--soft);font-size:14px;white-space:nowrap}.mduo .mods{background:color-mix(in srgb,var(--c) 13%,var(--mix));border-radius:8px;padding:12px 14px 12px 32px;margin-top:8px}.mduo .mods li{margin:5px 0}
+.mcor{columns:3 300px;column-gap:14px}.mcor article{break-inside:avoid;margin-bottom:14px;border-radius:8px;overflow:hidden;background:color-mix(in srgb,var(--c) 13%,var(--mix))}
+.mcor h3{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;background:var(--c);color:#fff;font-size:18px}.mcor h3 img{width:26px;height:32px;object-fit:contain}.mcor .mods{padding:10px 14px 12px 30px}
+@media(max-width:900px){#mtypes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.mduo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.mtab thead{display:none}.mtab tr{display:block;margin-bottom:12px}.mtab tbody th,.mtab td{display:block;width:auto!important;border-radius:0}.mtab td::before{content:'ilvl ' attr(data-l);font-weight:800;color:var(--soft)}}
+@media(max-width:1100px){.ft{flex-wrap:wrap}}
+@media(max-width:760px){.fg{grid-template-columns:minmax(0,1fr)}.fway{border-left:0;border-top:1px solid color-mix(in srgb,var(--c) 35%,var(--mix))}#strats article{scroll-margin-top:-140px}#recap a{grid-template-columns:92px minmax(0,1fr) auto;gap:8px;padding-right:10px}#recap .rb{display:none}#recap .rg{font-size:15px}.ft dl{width:100%}.ft>img{width:56px;height:56px}.ft h2{font-size:22px}}
+#tlien{display:inline-flex;align-items:center;text-decoration:none}
+#tnav{position:sticky;top:0;z-index:2;display:flex;gap:8px;overflow-x:auto;background:#1e2235;padding-block:8px 10px;scrollbar-width:none}
+#tnav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;background:var(--c);color:#fff;font-weight:700;text-decoration:none}
+#tcorps{display:grid;gap:34px;padding-block:22px 48px}
+#tcorps>section{scroll-margin-top:-96px;display:grid;gap:14px}#tcorps h2{margin:0;font-size:28px;line-height:1.1;font-weight:800}
+.tu{background:color-mix(in srgb,var(--c) 13%,var(--mix));border-radius:10px;overflow:hidden}
+.tu h3{margin:0;padding:10px 16px;background:var(--c);color:#fff;font-size:21px;line-height:1.2}
+.tu>p{margin:0;padding:12px 16px 0;max-width:80ch}
+.tuc{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;padding:14px 16px 16px;align-items:start}.tuc.large{grid-template-columns:minmax(0,1fr)}
+.tui{position:relative;border-radius:6px;overflow:hidden;background:#000}.tui img{display:block;width:100%;height:auto}
+.tui a{display:block}.tui i{position:absolute;border:2px solid #f2c14e;border-radius:4px;pointer-events:none}
+.num{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#f2c14e;color:#1e2235;font:800 16px/1 "Alegreya Sans",sans-serif;flex:none}
+.tui .num{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;font-size:15px;pointer-events:none}
+.tuc ol{list-style:none;margin:0;padding:0;display:grid;gap:9px}.tuc.large ol{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:9px 20px}
+.tuc li{display:flex;gap:10px;line-height:1.3}
+.demo{margin:0 16px 16px;padding:14px 16px;border-radius:8px;background:var(--card)}.demo p{margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700}
+.demo button{min-width:44px;min-height:44px;border:0;border-radius:6px;background:var(--bg);color:var(--ink);font:800 18px "Alegreya Sans",sans-serif;cursor:pointer}.demo button[aria-pressed=true]{background:var(--c);color:#fff}
+.demo div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.demo article{padding:10px 12px;border-radius:8px;border:2px solid var(--up);line-height:1.35}.demo article.non{border-color:var(--down)}
+.demo article span{display:block}.demo article .ko{color:var(--soft);text-decoration:line-through}.demo article strong{display:block;margin-top:6px;color:var(--up)}.demo article.non strong{color:var(--down)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.quat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.trio .tu ol{margin:0;padding:12px 16px 16px 36px;display:grid;gap:8px}.quat .tu ul{margin:0;padding:12px 16px 14px 34px}.quat .tu p{padding:12px 16px 14px}
+@media(max-width:1000px){.tuc,.trio{grid-template-columns:minmax(0,1fr)}}@media(max-width:700px){#tcorps>section{scroll-margin-top:-150px}.quat{grid-template-columns:minmax(0,1fr)}.demo div{grid-template-columns:repeat(2,minmax(0,1fr))}.tuc{padding-inline:10px}.tui .num{width:20px;height:20px;font-size:13px}}
+@media(max-width:900px){
+ #cote{transform:translateX(-100%);visibility:hidden;width:min(290px,86vw);transition:transform .18s}
+ .ouvert #cote{transform:none;visibility:visible}.ouvert #voile{display:block;position:fixed;inset:0;z-index:4;background:#0b0d18a6}
+ #corps{margin-left:0}
+ #haut{display:flex;align-items:center;gap:12px;background:#171a2b;padding:6px 12px;color:#f2c14e;font-weight:800;font-size:20px}
+ #haut button{background:#353b58}
+}
+@media(max-width:640px){.vue h1{font-size:30px}.home,.cat{padding-inline:12px!important}#conv{gap:8px}#conv input{font-size:18px;padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){#cote{transition:none}}
+@media(max-width:700px){html{scroll-padding-top:228px}}
+@media(max-height:560px){html{scroll-padding-top:0}}
+#v-boss{
+/*CSS_BOSS*/
+}
+#v-regex{
+/*CSS_REGEX*/
+}
+</style></head><body>
+<div id="haut"><button class="btn" id="menu" type="button" aria-expanded="false" aria-controls="cote">Menu</button>Le Hub PoE2</div>
+<div id="voile"></div>
+<aside id="cote" aria-label="Menu et liens utiles">
+<a id="marque" href="#accueil">Le Hub PoE2</a>
+<nav id="pages" aria-label="Pages"></nav>
+<button class="plus" id="pluscat" type="button" hidden>+ Catégorie</button>
+<div id="liens"></div>
+<button class="plus" id="pluslien" type="button" hidden>+ Lien</button>
+<p id="age"></p>
+</aside>
+<div id="corps">
+<div class="vue" id="v-accueil"><header><p id="bulle">Pauvre de moi</p><div id="ptaux"><label><img src="img/i-divine-orb.webp" alt=""><input id="pdiv" inputmode="decimal" autocomplete="off" value="1">divine =</label><span><img src="img/i-chaos-orb.webp" alt=""><b id="pcha"></b>chaos</span><span><img src="img/i-exalted-orb.webp" alt=""><b id="pexa"></b>exalted</span></div>
+<input id="pq" type="search" placeholder="Prix d'un objet : tape son nom" aria-label="Chercher le prix d'un objet" autocomplete="off"></header>
+<main class="home"><h2 id="pti"></h2><div id="maj"><span id="majt"></span><button class="btn or" id="majb" type="button" hidden>Mettre à jour les prix</button></div><p id="perr" role="alert" hidden></p><div id="pliste"></div></main></div>
+<div class="vue" id="v-regex" hidden>
+<!--HTML_REGEX-->
+</div>
+<div class="vue" id="v-boss" hidden>
+<!--HTML_BOSS-->
+</div>
+<div class="vue" id="v-farm" hidden><header><h1>Farm : quoi lancer, avec quoi</h1><p>Pour chaque stratégie : les tablettes, la waystone, l'Atlas et le loot visé. Les mods en gras sont ceux qui comptent le plus.</p></header>
+<nav id="fmeca" aria-label="Mécaniques"></nav>
+<main><div id="recap"></div><p class="leg"><b>Budget</b> = ce que coûtent les tablettes et la waystone. Petit : moins de 10 c par map. Moyen : de 10 c à 1 div. Gros : 1 div ou plus. Quand le coût n'est pas indiqué sur la fiche, c'est mon estimation.</p><p class="leg">Gains annoncés par les joueurs qui publient la stratégie, avec leur stuff : prends-les comme un ordre de grandeur. * chiffre de la saison 0.5. Points de Master : cadre doré = ceux qui comptent, pointillés = mon choix pour finir les 4 points. Certains choix d'Atlas, le seuil de drop du boss rush et les mods Abyss du combo Delirium sont aussi mon choix, faute de guide précis. Les regex n'ont pas encore été essayées en jeu.</p><div class="acts"><button class="btn or" id="plusstrat" type="button" hidden>+ Stratégie</button></div><div id="strats"></div></main></div>
+<div class="vue" id="v-memo" hidden><header><h1>Craft : ilvl et corruption</h1><p>L'ilvl minimum pour les meilleurs paliers de mods, et tous les implicites de corruption, par type d'objet.</p></header>
+<nav id="mbarre" aria-label="Filtres"><div class="mhaut"><div id="mvue" role="group" aria-label="Quoi afficher"></div><input id="mq" type="search" placeholder="Chercher un mod : spirit, skills, chaos" aria-label="Chercher un mod"></div><div id="mtypes"></div></nav>
+<main><div id="mcorps"></div><p class="leg">Source : fichiers du jeu (export RePoE, 27/12/2026), recoupés avec PoE2DB, ExileDB et Raiddex pour la 1.0. Mods normaux seulement : ni essences, ni mods désacrés.</p></main></div>
+<div class="vue" id="v-aide" hidden><header><h1>Aide-mémoire</h1><p>Ce qu'il ne faut pas vendre par erreur, l'effet de chaque omen et les mods de map qui tuent.</p></header>
+<nav id="abarre" aria-label="Chapitres de l'aide-mémoire"><div><div id="avue" role="group" aria-label="Quoi afficher"></div><input id="aq" type="search" placeholder="Chercher : heavy belt, annulment" aria-label="Chercher dans l'aide-mémoire"></div></nav>
+<main><div id="acorps"></div><p class="leg" id="aleg"></p></main></div>
+<div class="vue" id="v-tuto" hidden><header><h1>Bien utiliser le site de trade</h1><p>Du premier objet acheté jusqu'au Count. Chaque numéro sur l'image est expliqué à côté.</p><p><a class="btn or" id="tlien" target="_blank" rel="noopener">Ouvrir le site de trade</a></p></header>
+<nav id="tnav" aria-label="Chapitres du tuto"></nav><main id="tcorps"></main></div>
+<div class="vue" id="v-cat" hidden><header><h1 id="ctitre"></h1><p id="cintro"></p></header><main class="cat"><div id="infos" style="display:grid;gap:14px"></div><div class="acts" id="cacts" hidden><button class="btn or" id="plusinfo" type="button">+ Info</button><button class="btn pale" id="modcat" type="button">Modifier la catégorie</button><button class="btn pale" id="supcat" type="button">Supprimer la catégorie</button></div></main></div>
+</div>
+<dialog id="dlg" aria-labelledby="dt"><form id="form" novalidate><h2 id="dt"></h2><div id="champs"></div><p id="err" role="alert" hidden></p><div class="acts"><button class="btn or" type="submit" id="ok">Enregistrer</button><button class="btn pale" type="button" id="non">Annuler</button></div></form></dialog>
+<script>
+{
+const H=/*HUB*/;
+const $=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const sur=u=>/^https:\/\//.test(u||'')?u:'';
+const nb=(x,d)=>x.toLocaleString('fr-FR',{maximumFractionDigits:d});
+let cats=[],infos=[],liens=[],db=null,peut=false,cur='';
+const toutes=()=>[...H.contenu.categories.map(c=>({...c,fixe:true})),...cats];
+const COUL=['#0E6E5C','#1F5FBF','#7B3FB0','#AD1457','#B3261E','#B4541A','#8A6000','#5C6470'];
+/* menu */
+const menu=()=>{
+  $('#pages').innerHTML=[['accueil','Accueil'],['regex','Regex'],['boss','Boss'],['farm','Farm'],['memo','Craft'],['aide','Aide-mémoire'],['tuto','Tuto trade'],...toutes().map(c=>['cat-'+c.id,c.nom,c.couleur])].map(([k,n,c])=>`<a href="#${esc(k)}"${k===cur?' aria-current="page"':''}>${H.nav[k]?`<img src="${H.nav[k]}" alt="">`:`<span class="puce" style="background:${COUL.includes(c)?c:COUL[0]}"></span>`}${esc(n)}</a>`).join('');
+  const L=[...H.contenu.liens,...liens.map(({ico,...l})=>l)],bas=['Extensions de trade','Logiciels'],g=[...new Set(L.map(l=>l.groupe||'Autres'))].sort((a,b)=>bas.indexOf(a)-bas.indexOf(b));
+  $('#liens').innerHTML=g.map(x=>`<h2>${esc(x)}</h2>`+L.filter(l=>(l.groupe||'Autres')===x&&sur(l.url)).map(l=>`<div class="lig"><a href="${esc(l.url)}" target="_blank" rel="noopener">${l.ico?`<img src="${esc(l.ico)}" alt="">`:`<span class="lettre">${esc((l.nom||'?')[0].toUpperCase())}</span>`}<span><b>${esc(l.nom)}</b>${l.sous?`<small>${esc(l.sous)}</small>`:''}</span></a>${l.id&&peut?`<button class="x" type="button" data-suplien="${esc(l.id)}" aria-label="Supprimer le lien ${esc(l.nom)}">×</button>`:''}</div>`).join('')).join('');
+};
+const cat=()=>{
+  const c=toutes().find(c=>'cat-'+c.id===cur);if(!c)return;
+  $('#v-cat').style.setProperty('--c',COUL.includes(c.couleur)?c.couleur:COUL[0]);
+  $('#ctitre').textContent=c.nom;$('#cintro').textContent=c.intro||'';
+  const L=[...(c.infos||[]),...infos.filter(i=>i.cat===c.id)];
+  $('#infos').innerHTML=L.map(i=>`<div class="fiche"><h2>${esc(i.titre)}</h2>${i.texte?`<p>${esc(i.texte)}</p>`:''}${i.code?`<code>${esc(i.code)}</code>`:''}${sur(i.lien)?`<p><a href="${esc(i.lien)}" target="_blank" rel="noopener">Ouvrir le lien</a></p>`:''}${i.code||i.id&&peut?`<div class="acts">${i.code?'<button class="btn" type="button" data-copie>Copier</button>':''}${i.id&&peut?`<button class="btn pale" type="button" data-mod="${esc(i.id)}">Modifier</button><button class="btn pale" type="button" data-sup="${esc(i.id)}">Supprimer</button>`:''}</div>`:''}</div>`).join('')||'<p>Rien ici pour le moment.</p>';
+  $('#cacts').hidden=!peut;$('#modcat').hidden=$('#supcat').hidden=!!c.fixe;
+};
+const route=()=>{
+  let h=location.hash.slice(1);
+  let v=h==='regex'||h==='joyaux'||h==='tablettes'||h.startsWith('s-')?'regex':h==='boss'||h==='partout'||h.startsWith('boss-')?'boss':h==='farm'||h.startsWith('farm-')?'farm':h==='memo'||h.startsWith('memo-')?'memo':h==='aide'||h.startsWith('aide-')?'aide':h==='tuto'||h.startsWith('tuto-')?'tuto':h.startsWith('cat-')&&toutes().some(c=>'cat-'+c.id===h)?'cat':'accueil';
+  const n=v==='cat'?h:v,chg=n!==cur;cur=n;
+  for(const x of ['accueil','regex','boss','farm','memo','aide','tuto','cat'])$('#v-'+x).hidden=x!==v;
+  document.body.classList.remove('ouvert');$('#menu').setAttribute('aria-expanded',false);
+  menu();if(v==='cat')cat();if(v==='memo')memo(h.slice(5));if(v==='aide')aide(h.slice(5));if(v==='farm'){if(h!=='farm'&&!document.getElementById(h))fm='';farm()}
+  const t=h!==v&&v!=='cat'&&document.getElementById(h);
+  if(t)t.scrollIntoView();else if(chg)scrollTo(0,0);
+};
+addEventListener('hashchange',route);
+$('#menu').addEventListener('click',()=>$('#menu').setAttribute('aria-expanded',document.body.classList.toggle('ouvert')));
+$('#voile').addEventListener('click',()=>document.body.classList.remove('ouvert'));
+addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('ouvert')});
+/* accueil */
+const prix=v=>v>=1?nb(v,v<10?1:0)+' div':v*H.taux.chaos<1?'moins de 1 c':nb(v*H.taux.chaos,0)+' c';
+{const maj=()=>{const v=parseFloat($('#pdiv').value.replace(/\s/g,'').replace(',','.'))||0,c=v*H.taux.chaos;$('#pcha').textContent=nb(c,c<100?1:0);$('#pexa').textContent=nb(v*H.taux.exalted,0)};
+maj();$('#pdiv').addEventListener('input',maj);$('#pdiv').addEventListener('focus',e=>e.target.select())}
+const cle=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/’/g,"'").trim();
+const PX=H.prix.map(([n,v,p,i,ni])=>({n,v,p,i,ni,k:cle(n)})),PM=Object.fromEntries(PX.map(x=>[x.n,x]));
+const SITE=!!H.site;let suivis=H.contenu.prix;   // SITE : version GitHub Pages, la liste est gardée dans le navigateur de chacun
+if(SITE)try{const l=JSON.parse(localStorage.getItem('nos-prix'));if(Array.isArray(l))suivis=l}catch{}
+const accueil=()=>{const m=cle($('#pq').value),L=m?PX.filter(x=>x.k.includes(m)).slice(0,20):suivis.map(n=>PM[n]).filter(Boolean),ed=SITE||!!db&&peut;
+  $('#pti').textContent=m?(L.length?'Résultats':'Aucun objet à ce nom'):'Nos prix, et leur évolution sur 7 jours';$('#pliste').className=ed?'edit':'';
+  $('#pliste').innerHTML=L.map(x=>{const on=suivis.includes(x.n);return`<div>${x.i<0?'<span></span>':`<i style="background-position:${-(x.i%24)*40}px ${-Math.floor(x.i/24)*40}px"></i>`}<span>${esc(x.n)}</span><span class="p">${x.v*H.taux.chaos<1?nb(Math.max(.01,x.v*H.taux.chaos),2)+' c':prix(x.v)}${x.ni?'<small>non identifié</small>':x.p!=null?`<small class="${x.p<0?'down':'up'}">${x.p<0?'−':'+'}${nb(Math.abs(x.p),0)} %</small>`:''}</span>${ed?`<button type="button" class="${on?'':'plus'}" data-n="${esc(x.n)}" title="${on?'Retirer de nos prix':'Ajouter à nos prix'}" aria-label="${on?'Retirer':'Ajouter'} ${esc(x.n)}">${on?'×':'+'}</button>`:''}</div>`}).join('')||(m?'':'<p>Rien ici. Cherche un objet, puis ajoute-le avec +.</p>')};
+$('#pq').addEventListener('input',accueil);
+$('#pliste').addEventListener('click',async e=>{const n=e.target.dataset.n;if(!n)return;const av=suivis;
+  if(av.includes(n))suivis=av.filter(x=>x!==n);else{suivis=[...av,n];$('#pq').value=''}
+  $('#perr').hidden=true;accueil();
+  if(SITE){try{localStorage.setItem('nos-prix',JSON.stringify(suivis))}catch{}return}
+  try{await db.doc('prix/liste').set({noms:suivis,t:Date.now()})}catch{suivis=av;accueil();$('#perr').textContent="Pas enregistré. Seules les personnes invitées à modifier le site peuvent changer la liste.";$('#perr').hidden=false}});
+accueil();
+let majm='';const age=()=>{const m=Math.max(0,Math.round((Date.now()-H.t)/6e4)),d=new Date(H.t).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});const q=`Prix du ${d}, il y a ${m<60?m+' min':m<2880?Math.floor(m/60)+' h':Math.floor(m/1440)+' jours'}.`;if(!majm)$('#majt').textContent=q;$('#age').textContent=`${q} Les prix des regex sont relevés à la main (27 décembre).`};
+age();setInterval(age,6e4);
+/* bouton des prix : lance la tâche « Prix du Hub PoE2 » du propriétaire, qui reconstruit la page (hub/source/maj.sh) */
+const SV='Claude Code Remote',TACHE='trig_01S6Te2MPkTbs9r38jDHoDHD',PAUSE=6e5;let mcp=null;
+const majd=(v)=>{try{if(v!=null)localStorage.setItem('maj-prix',v);return+localStorage.getItem('maj-prix')||0}catch{return 0}};
+const majetat=(txt)=>{const n=majd(),cours=n>H.t&&Date.now()-n<PAUSE;majm=txt||(cours?'Mise à jour lancée. Les nouveaux prix arrivent dans quelques minutes, la page se recharge toute seule.':'');$('#majb').hidden=!(mcp&&peut);$('#majb').disabled=cours;age();if(majm)$('#majt').textContent=majm};
+$('#majb').addEventListener('click',async()=>{const b=$('#majb');b.disabled=true;$('#majt').textContent=majm='Demande envoyée…';
+  try{await mcp.callTool(SV,'fire_trigger',{trigger_id:TACHE});majd(Date.now());majetat()}
+  catch(e){const c=e?.code,M={approval_required:"Pas lancé : il faut accepter la demande d'autorisation de Claude.",consent_required:"Pas lancé : il faut accepter la demande d'autorisation de Claude.",not_granted:"Pas lancé : il faut accepter la demande d'autorisation de Claude.",server_not_connected:"Pas lancé : Claude Code Remote n'est pas disponible sur ton compte ici. Demande la mise à jour dans le fil.",rate_limited:'Trop de demandes, réessaie dans quelques minutes.'};
+    majetat(M[c]||`Pas de réponse sûre de Claude (${c||'erreur'}). Attends 5 minutes avant de réessayer.`)}});
+setInterval(()=>{if(majd())majetat()},3e4);
+/* tuto trade */
+{const U=H.tuto,ol=(L,t='ol')=>`<${t}>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</${t}>`;
+$('#tlien').href=U.lien;
+$('#tnav').innerHTML=[...U.chap.map(c=>[c.id,c.n,c.c]),['recettes','Recherches toutes prêtes','#3F6B1C'],['pieges','Ça ne marche pas ?','#A3211A']].map(([i,n,c])=>`<a href="#tuto-${i}" style="--c:${c}">${esc(n)}</a>`).join('');
+const etape=e=>`<article class="tu"><h3>${esc(e.t)}</h3><p>${esc(e.p)}</p><div class="tuc${e.w>1000?' large':''}"><div class="tui"><a href="img/tu-${e.i}.webp" target="_blank" rel="noopener" aria-label="Agrandir l'image"><img src="img/tu-${e.i}.webp" width="${e.w}" height="${e.h}" alt="Capture du site de trade : ${esc(e.t)}" loading="lazy"></a>${e.z.map((z,i)=>`<i style="left:${z[0]/e.w*100}%;top:${z[1]/e.h*100}%;width:${z[2]/e.w*100}%;height:${z[3]/e.h*100}%"></i><span class="num" style="left:min(calc(100% - 13px),${(z[0]+z[2])/e.w*100}%);top:${(z[1]+z[3]/2)/e.h*100}%">${i+1}</span>`).join('')}</div><ol>${e.z.map((z,i)=>`<li><span class="num">${i+1}</span><span>${esc(z[4])}</span></li>`).join('')}</ol></div>${e.demo?`<div class="demo"><p>Essaie : au moins <span id="tmin"></span> parmi 3 résistances à 30</p><div id="tdemo"></div></div><p style="padding-bottom:16px"><a class="btn or" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(U.count)}" target="_blank" rel="noopener">Ouvrir cette recherche sur le site</a></p>`:''}</article>`;
+$('#tcorps').innerHTML=U.chap.map(c=>`<section id="tuto-${c.id}" style="--c:${c.c}"><h2>${esc(c.n)}</h2>${c.et.map(etape).join('')}${c.id==='acheter'?`<div class="trio">${U.achat.map(([n,k,L])=>`<article class="tu" style="--c:${k}"><h3>${esc(n)}</h3>${ol(L)}</article>`).join('')}</div>`:''}</section>`).join('')
++`<section id="tuto-recettes" style="--c:#3F6B1C"><h2>Recherches toutes prêtes</h2><div class="quat">${U.recettes.map(([n,...L])=>`<article class="tu"><h3>${esc(n)}</h3>${ol(L,'ul')}</article>`).join('')}</div></section>`
++`<section id="tuto-pieges" style="--c:#A3211A"><h2>Ça ne marche pas ?</h2><div class="quat">${U.pieges.map(([n,p])=>`<article class="tu"><h3>${esc(n)}</h3><p>${esc(p)}</p></article>`).join('')}</div></section>`;
+let mini=2;const B=[['Bottes A',35,32,0],['Bottes B',41,0,0],['Bottes C',33,38,31],['Bottes D',0,12,34]],R=['Fire','Cold','Lightning'];
+const demo=()=>{$('#tmin').innerHTML=[1,2,3].map(n=>`<button type="button" data-n="${n}" aria-pressed="${n===mini}">${n}</button>`).join(' ');
+$('#tdemo').innerHTML=B.map(([n,...v])=>{const k=v.filter(x=>x>=30).length,ok=k>=mini;return`<article class="${ok?'':'non'}"><b>${n}</b>${v.map((x,i)=>x?`<span class="${x<30?'ko':''}">+${x}% ${R[i]}</span>`:'').join('')}<strong>${k} sur 3 : ${ok?'affichées':'cachées'}</strong></article>`}).join('')};
+$('#tmin').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mini=+b.dataset.n;demo()}});demo();}
+/* farm */
+let strats=[],fm='';
+const FA=H.farm,mods=L=>`<ul class="mods">${L.map(m=>`<li${m[0]==='*'?' class="cle"':''}>${esc(m.replace(/^\*/,''))}</li>`).join('')}</ul>`;
+const copie=re=>re?`<div class="re"><code>${esc(re)}</code><button class="btn" type="button" data-copie>Copier</button></div>`:'';
+const lignes=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const tousS=()=>[...FA.strats,...strats.map(s=>({...s,perso:s.id,id:'p-'+s.id,m:FA.meca[s.m]?s.m:'Boss',tabs:lignes(s.tablettes).length?[{t:FA.meca[FA.meca[s.m]?s.m:'Boss'].tab,mods:lignes(s.tablettes)}]:[],map:{mods:lignes(s.waystone)},loot:[],lootT:s.lootT}))];
+const tabl=t=>`<div class="obj"><span class="im"><img src="${(FA.uni[t.nom]||[0,FA.tab[t.t]])[1]}" alt="">${t.q?`<i>×${t.q}</i>`:''}</span><div><h4${FA.uni[t.nom]?' class="uniq"':''}>${esc(t.nom||t.t+' Tablet')}${FA.uni[t.nom]?` <small>${t.t} Tablet unique, ${prix(FA.uni[t.nom][0])}</small>`:''}</h4>${mods(t.mods)}${t.note?`<p>${esc(t.note)}</p>`:''}${copie(t.re)}</div></div>`;
+/* PLACE : numéros d'icône poe2db dans l'ordre du panneau en jeu (4 rangées de 3) */
+const LM=['Jado','Doryani','Hilda'],PLACE={Jado:[3,2,1,5,6,4,7,9,8,12,10,11],Doryani:[3,1,2,5,4,6,8,9,7,12,10,11],Hilda:[1,2,3,5,4,6,9,7,8,11,12,10]},pt=(m,n,k)=>`<i class="${k}" style="background-position:${-(n-1)*44}px ${-LM.indexOf(m)*44}px"></i>`;
+const arbre=s=>{const m=s.master,q=s.mast||{},a=q.pts||[],b=q.fin||[],k=n=>a.includes(n)?'cle':b.includes(n)?'fin':'non';
+  return`<div class="arb"><img src="${FA.masters[m]}" alt="">${a.length?`<div class="grl" role="img" aria-label="Points de ${m} à prendre">${PLACE[m].map(n=>pt(m,n,k(n))).join('')}</div>`:''}</div>${a.length?`<ul class="pts">${[...a,...b].sort((x,y)=>PLACE[m].indexOf(x)-PLACE[m].indexOf(y)).map(n=>`<li>${pt(m,n,k(n))}<span${a.includes(n)?' class="fort"':''}>${esc(FA.points[m][n])}</span></li>`).join('')}</ul>`:''}${q.note?`<p>${esc(q.note)}</p>`:''}`};
+const farm=()=>{
+  const T=tousS(),L=T.filter(s=>!fm||s.m===fm);
+  $('#fmeca').innerHTML=['',...Object.keys(FA.meca)].map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===fm}"${m?` style="--c:${FA.meca[m].c}"`:''}>${m?`<img src="${FA.tab[FA.meca[m].tab]}" alt="">`:''}${m||'Tout'}</button>`).join('');
+  $('#recap').innerHTML=L.map(s=>`<a href="#farm-${esc(s.id)}" style="--c:${FA.meca[s.m].c}"><span class="mc">${s.m}</span><b>${esc(s.nom)}</b><span class="rb">${s.budget?esc(s.budget)+' budget':''}</span><span class="rg">${esc(s.gain||'')}${s.vieux?' *':''}</span></a>`).join('');
+  $('#strats').innerHTML=L.map(s=>`<article id="farm-${esc(s.id)}" style="--c:${FA.meca[s.m].c}"><div class="ft"><img src="${FA.tab[FA.meca[s.m].tab]}" alt=""><div><span>${s.m}</span><h2>${esc(s.nom)}</h2>${s.but?`<p>${esc(s.but)}</p>`:''}</div>${s.gain||s.budget?`<dl>${s.gain?`<div><dt>Gain annoncé</dt><dd>${esc(s.gain)}</dd></div>`:''}${s.cout?`<div><dt>Coût</dt><dd>${esc(s.cout)}</dd></div>`:''}${s.budget?`<div><dt>Budget</dt><dd>${esc(s.budget)}</dd></div>`:''}</dl>`:''}</div>
+<div class="fg"><div class="ftab"><h3>Tablettes</h3>${s.tabs.filter(t=>!t.opt).map(tabl).join('')||'<p>Aucune.</p>'}${s.tabs.some(t=>t.opt)?`<div class="opt"><h3>En option : viser les Lineage Gems</h3><p>${esc(s.optnote)}</p>${s.tabs.filter(t=>t.opt).map(tabl).join('')}</div>`:''}${FA.masters[s.master]!==undefined?`<h3>Master conseillé : ${s.master}</h3>${arbre(s)}`:''}</div>
+<div class="fway"><h3>Waystone</h3><div class="obj"><span class="im"><img src="${FA.way}" alt=""></span><div>${mods(s.map.mods)}${s.map.note?`<p>${esc(s.map.note)}</p>`:''}${copie(s.map.re)}</div></div>
+${s.atlas&&s.atlas.length?`<h3>Atlas</h3>${Array.isArray(s.atlas)?mods(s.atlas):`<p>${esc(s.atlas)}</p>`}`:''}${s.jeu?`<h3>En jeu</h3><p>${esc(s.jeu)}</p>`:''}${s.vente?`<h3>Trier et vendre</h3>${mods(s.vente)}<div class="acts"><a class="btn vers" href="#tablettes">Ouvrir les regex de tablettes</a></div>`:''}</div></div>
+${s.tabl?`<div class="floot"><h3>Loot visé</h3>${s.tabl.map(n=>`<span><img src="${FA.tab[n]}" alt="">${n}</span>`).join('')}</div>`:s.loot.length?`<div class="floot"><h3>Loot visé</h3>${s.loot.map(n=>`<span><img src="${FA.loot[n][1]}" alt="">${esc(n)} <b>${n==='Divine Orb'?'':prix(FA.loot[n][0])}</b></span>`).join('')}</div>`:s.lootT?`<div class="floot"><h3>Loot visé</h3><span>${esc(s.lootT)}</span></div>`:''}
+<p class="fsrc">${s.base?`Relevé sur ${esc(s.base)}. `:''}${s.src?'Source : '+s.src.reduce((a,x,i)=>i%2?a:[...a,`<a href="${esc(s.src[i+1])}" target="_blank" rel="noopener">${esc(x)}</a>`],[]).join(', ')+'.':''}${s.perso&&peut?` <button class="btn pale" type="button" data-mods="${esc(s.perso)}">Modifier</button><button class="btn pale" type="button" data-sups="${esc(s.perso)}">Supprimer</button>`:''}</p></article>`).join('');
+  $('#plusstrat').hidden=!peut;
+};
+$('#fmeca').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fm=b.dataset.m;farm();const y=$('#v-farm>header').offsetHeight+$('#haut').offsetHeight;if(scrollY>y)scrollTo(0,y)}});
+/* craft : ilvl et corruption */
+const MC={Armures:'#1F5FBF',Bijoux:'#8A6000',Armes:'#A3211A'},mid=n=>n.toLowerCase().replace(/ /g,'-');
+const court=t=>/^Gain Deflection/.test(t)?'Deflection Rating':t.replace(' (selon la base)','').split(' ou ').map(x=>x.replace(/^Adds .*? (?=\w+ Damage$)/,'Added ').replace(/^Gain \([\d-]+\)% of /,'').replace(/^Hits against you have /,'').replace(/\+?(\([\d.-]+\)|\b\d+\b)%? ?(increased |additional |of |to (?!Level|all M))?/g,'').replace(/^to (Level|all)/,'$1')).join(' / ').replace(/^./,c=>c.toUpperCase());
+const fort=t=>/\+1 to Level|to Spirit|increased Spirit|additional (Arrow|bolt)|\+1 to Maximum|all Maximum Elemental|maximum Block|Skill Speed|to Maximum (Fire|Cold|Lightning)/.test(t);
+const corr=c=>`<ul class="mods">${c.map(t=>`<li${fort(t)?' class="cle"':''}>${esc(t)}</li>`).join('')}</ul>`;
+const niv=n=>`<i class="niv n${n>=80?n:n>=75?75:0}">${n}</i>`;
+let mv='',mq='',mid0='';
+const memo=id=>{
+  if(id==='ilvl'||id==='corruption'){mv=id;id=''}
+  mid0=id;const x=H.memo.find(o=>mid(o.n)===id),I=mv!=='corruption',C=mv!=='ilvl',ok=t=>!mq||mq.toLowerCase().split(/\s+/).every(w=>t.toLowerCase().includes(w));
+  $('#mvue').innerHTML=[['','Tout'],['ilvl','Ilvl'],['corruption','Corruption']].map(([k,n])=>`<button type="button" data-v="${k}" aria-pressed="${k===mv}">${n}</button>`).join('');
+  $('#mtypes').innerHTML=`<a href="#memo"${x?'':' aria-current="true"'}>Tous les types</a>`+H.memo.map(o=>`<a href="#memo-${mid(o.n)}" style="--c:${MC[o.f]}"${o===x?' aria-current="true"':''}>${o.i?`<img src="${o.i}" alt="">`:''}${o.n}</a>`).join('');
+  const rien='<p>Aucun mod ne correspond à ta recherche.</p>';
+  if(x){const a=x.a.filter(l=>ok(l[3])),c=x.c.filter(ok);$('#mcorps').innerHTML=`<div class="mduo${I&&C&&x.a.length?'':' un'}" style="--c:${MC[x.f]}">${I&&x.a.length?`<section><h2>${x.n} : ilvl minimum</h2>${a.length?`<table><thead><tr><th>ilvl</th><th>Meilleur palier (T1)</th><th>T2 dès</th></tr></thead><tbody>${a.map(([n,k,b,t])=>`<tr><td>${niv(n)}</td><td>${esc(t)} <small>${k==='P'?'préfixe':'suffixe'}</small></td><td>${b||''}</td></tr>`).join('')}</tbody></table>`:rien}</section>`:''}${I&&!x.a.length&&!C?'<p>Les mods de joyaux ne dépendent pas de l\'ilvl : tous sont possibles dès le niveau 1.</p>':''}${C?`<section><h2>${x.n} : corruption</h2>${c.length?corr(c):rien}</section>`:''}</div>`;return}
+  const G={};H.memo.forEach(o=>(G[o.f+JSON.stringify(o.c)]??=[]).push(o));
+  const col=(o,a,b)=>o.a.filter(l=>l[0]>=a&&l[0]<=b&&ok(l[3])).map(l=>`<span>${esc(court(l[3]))}</span>`).join('')||'<em>rien</em>';
+  const T=H.memo.filter(o=>o.a.some(l=>l[0]>=78&&ok(l[3]))),K=Object.values(G).filter(L=>L[0].c.some(ok));
+  $('#mcorps').innerHTML=(I?`<section><h2>Quel ilvl viser ?</h2><p>Avec une base ilvl 82, tous les paliers sont possibles. En dessous, voici ce que tu perds. Clique sur un type pour les valeurs et les paliers sous 78.</p>
+${T.length?`<div class="mtab"><table><thead><tr><th>Type</th><th>${niv(82)} obligatoire</th><th>${niv(81)} suffit</th><th>${niv(80)} ou moins (78 à 80)</th></tr></thead><tbody>${T.map(o=>`<tr style="--c:${MC[o.f]}"><th><a href="#memo-${mid(o.n)}">${o.i?`<img src="${o.i}" alt="">`:''}${o.n}</a></th><td data-l="82">${col(o,82,82)}</td><td data-l="81">${col(o,81,81)}</td><td data-l="78 à 80">${col(o,78,80)}</td></tr>`).join('')}</tbody></table></div>`:rien}</section>`:'')+(C?`
+<section><h2>Implicites de corruption</h2><p>Un Vaal Orb peut en ajouter un seul, tiré dans la liste du type. Aucun ilvl requis. En gras, ceux que je juge les plus recherchés : c'est un avis, pas un prix.</p>${K.length?`<div class="mcor">${K.map(L=>`<article style="--c:${MC[L[0].f]}"><h3>${L.map(o=>o.i?`<img src="${o.i}" alt="">`:'').join('')}<span>${L.map(o=>o.n).join(', ')}</span></h3>${corr(L[0].c.filter(ok))}</article>`).join('')}</div>`:rien}</section>`:'');
+};
+$('#mvue').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mv=b.dataset.v;memo(mid0);scrollTo(0,0)}});
+$('#mq').addEventListener('input',e=>{mq=e.target.value.trim();memo(mid0)});
+/* aide-mémoire */
+const PRX=Object.fromEntries(H.prix.map(x=>[x[0],x])),AV=[['','À ne pas vendre'],['omens','Omens'],['maps','Mods de map']];
+const DG={r:['Dangereux pour tout le monde','#A3211A'],o:['Selon ton perso','#A85A00'],g:['Pas mortels, mais la map est plus lente','#3b5a80']};
+const vig=n=>{const x=PRX[n];return x&&x[3]>=0?`<i style="background-position:${-(x[3]%24)*40}px ${-Math.floor(x[3]/24)*40}px"></i>`:'<span></span>'};
+const vaut=n=>{const x=PRX[n];return x?`<span class="p">${prix(x[1])}${x[4]?'<small>non identifié</small>':''}</span>`:'<span></span>'};
+let av='',aq='',evite=new Set([0,1,2]);
+const aide=id=>{
+  av=AV.some(x=>x[0]===id)?id:'';const A=H.aide,ok=t=>cle(aq).split(/\s+/).every(w=>cle(t).includes(w)),vide='<p>Rien à ce nom.</p>';
+  $('#avue').innerHTML=AV.map(([k,n])=>`<button type="button" data-v="${k}" aria-pressed="${k===av}">${n}</button>`).join('');$('#aq').hidden=av==='maps';
+  if(av==='omens'){const G=A.omens.map(([g,L])=>[g,L.filter(o=>ok(g+' '+o.join(' ')))]).filter(x=>x[1].length);
+    $('#acorps').innerHTML=`<section><h2>Quel omen avec quelle orb ?</h2><p>Active l'omen dans ton inventaire, puis utilise l'orb : il est consommé au prochain usage. Sinistral = préfixes, Dextral = suffixes.</p>${G.map(([g,L])=>`<h3>${H.aide.ico[g]?`<img src="${H.aide.ico[g]}" alt="">`:''}${esc(g)}</h3><div class="tu2 l">${L.map(([n,e])=>`<div>${vig(n)}<span><b>${esc(n)}</b><small>${esc(e)}</small></span>${vaut(n)}</div>`).join('')}</div>`).join('')||vide}</section>`;
+    $('#aleg').textContent='Effets : textes du jeu, traduits. Prix : poe.ninja.'}
+  else if(av==='maps'){
+    $('#acorps').innerHTML=`<section><h2>Quels mods éviter ?</h2><p>Coche ce que ton perso ne supporte pas, puis colle la regex dans ton stash : seules les waystones sans ces mods restent allumées.</p><div id="areg"></div>${Object.entries(DG).map(([k,[n,c]])=>`<h3>${n}</h3><div class="dang" style="--c:${c}">${A.mods.map((m,i)=>m.k===k?`<label><input type="checkbox" data-i="${i}"${evite.has(i)?' checked':''}><span><b>${esc(m.t)}</b>${m.w?`<small>${esc(m.w)}</small>`:''}<small>En échange : ${esc(m.b.map(x=>'+'+x).join(', '))}</small></span></label>`:'').join('')}</div>`).join('')}</section>`;
+    regmap();$('#aleg').textContent="Valeurs des waystones T15, fichiers du jeu. Regex testée sur le texte de tous les mods de waystone, pas encore essayée en jeu."}
+  else{const U=A.uni.filter(([b,L])=>ok(b+' '+L.join(' '))),O=A.obj.map(([g,L])=>[g,L.filter(n=>ok(g+' '+n))]).filter(x=>x[1].length),B=A.chance.filter(x=>ok(x.join(' ')+' blanc'));
+    $('#acorps').innerHTML=(U.length?`<section><h2>Uniques non identifiés : regarde la base</h2><p>Un unique sur une de ces bases peut valoir 1 div ou plus. Identifie-le avant de le vendre.</p><div class="tu2">${U.map(([b,L])=>`<div>${vig(L[0])}<span><b>${esc(b)}</b><small>${esc(L.join(', '))}</small></span>${vaut(L[0])}</div>`).join('')}</div></section>`:'')
+    +(B.length?`<section><h2>Bases blanches à garder</h2><p>Un Orb of Chance peut les transformer en unique cher. Si ça rate, la base est détruite.</p><div class="tu2">${B.map(([b,n])=>`<div>${vig(n)}<span><b>${esc(b)}</b><small>peut devenir ${esc(n)}</small></span>${vaut(n)}</div>`).join('')}</div></section>`:'')
+    +(O.length?`<section><h2>Petits objets qui valent 1 div ou plus</h2>${O.map(([g,L])=>`<h3>${esc(g)}</h3><div class="tu2">${L.map(n=>`<div>${vig(n)}<span><b>${esc(n)}</b></span>${vaut(n)}</div>`).join('')}</div>`).join('')}</section>`:'')||vide;
+    $('#aleg').textContent='Prix : poe.ninja, pour le roll le moins cher. Un unique bien roll peut valoir beaucoup plus. Pour les joyaux et les tablettes, utilise la page Regex.'}
+};
+const regmap=()=>{const L=[...evite].sort((a,b)=>a-b).map(i=>H.aide.mods[i].f),r=L.length?`"!${L.join('|')}"`:'';
+  $('#areg').innerHTML=(r?copie(r):'<p>Coche au moins un mod.</p>')+`<div class="acts"><button class="btn pale" type="button" data-pre="r">Cocher les plus dangereux</button><button class="btn pale" type="button" data-pre="">Tout décocher</button></div>`};
+$('#avue').addEventListener('click',e=>{const b=e.target.closest('button');if(b){location.hash='aide'+(b.dataset.v?'-'+b.dataset.v:'');scrollTo(0,0)}});
+$('#aq').addEventListener('input',e=>{aq=e.target.value.trim();aide(av)});
+$('#acorps').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;e.target.checked?evite.add(+i):evite.delete(+i);regmap()});
+$('#acorps').addEventListener('click',e=>{const p=e.target.dataset.pre;if(p==null)return;evite=new Set(H.aide.mods.flatMap((m,i)=>p&&m.k===p?[i]:[]));$$a();regmap()});
+const $$a=()=>document.querySelectorAll('#acorps [data-i]').forEach(x=>x.checked=evite.has(+x.dataset.i));
+/* ajouts */
+const F={cat:[['nom','Nom','input',40],['intro','Description (facultatif)','input',200],['couleur','Couleur','coul']],info:[['titre','Titre','input',80],['texte','Texte','textarea',3000],['code','Regex ou code à copier (facultatif)','input',500],['lien','Lien (facultatif)','input',500]],strat:[['m','Mécanique','meca'],['nom','Nom de la stratégie','input',60],['but','En une phrase (facultatif)','input',200],['tablettes','Tablettes : un mod par ligne, * devant les importants','textarea',800],['waystone','Waystone : un mod par ligne','textarea',800],['master','Master (facultatif)','choix',['','Jado','Doryani','Hilda']],['atlas','Atlas (facultatif)','input',400],['jeu','En jeu (facultatif)','input',400],['lootT','Loot visé (facultatif)','input',200]],lien:[['nom','Nom','input',40],['sous','À quoi ça sert (facultatif)','input',40],['url','Adresse','input',500],['groupe','Groupe','input',30]]};
+let sauve=null;
+const ouvre=(type,titre,v,fn)=>{
+  $('#dt').textContent=titre;$('#err').hidden=true;sauve={type,fn};
+  $('#champs').innerHTML=F[type].map(([k,l,t,m])=>t==='coul'?`<label>${l}</label><div id="coul">${COUL.map((c,i)=>`<input type="radio" name="coul" value="${c}" aria-label="Couleur ${i+1}" style="background:${c}"${(v[k]||COUL[1])===c?' checked':''}>`).join('')}</div>`:t==='choix'?`<label>${l}<select id="f-${k}">${m.map(x=>`<option${x===(v[k]||'')?' selected':''}>${x}</option>`).join('')}</select></label>`:t==='meca'?`<label>${l}<select id="f-${k}">${Object.keys(FA.meca).map(m=>`<option${m===v[k]?' selected':''}>${m}</option>`).join('')}</select></label>`:`<label>${l}${t==='textarea'?`<textarea id="f-${k}" rows="5" maxlength="${m}">${esc(v[k])}</textarea>`:`<input id="f-${k}" maxlength="${m}" value="${esc(v[k])}"${k==='groupe'?' list="grp"':''}>`}</label>`).join('')+(type==='lien'?`<datalist id="grp">${[...new Set([...H.contenu.liens,...liens].map(l=>l.groupe))].map(g=>`<option value="${esc(g)}">`).join('')}</datalist>`:'');
+  $('#dlg').showModal();
+};
+const dit=t=>{$('#err').textContent=t;$('#err').hidden=false};
+$('#non').addEventListener('click',()=>$('#dlg').close());
+$('#form').addEventListener('submit',async e=>{
+  e.preventDefault();const o={};
+  for(const [k,,t] of F[sauve.type])o[k]=t==='coul'?$('#coul input:checked').value:$('#f-'+k).value.trim();
+  if(!(o.nom||o.titre))return dit('Il manque le nom.');
+  for(const k of ['url','lien'])if(o[k]&&!/^https?:\/\//.test(o[k]))o[k]='https://'+o[k];
+  for(const k of ['url','lien'])if(o[k])o[k]=o[k].replace(/^http:/,'https:');
+  if('url' in o&&!o.url)return dit("Il manque l'adresse.");
+  $('#ok').disabled=true;
+  try{await sauve.fn(o);$('#dlg').close()}catch{dit("Pas enregistré. Seuls le propriétaire du site et les personnes invitées à le modifier peuvent ajouter du contenu.")}
+  $('#ok').disabled=false;
+});
+const neuf=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+$('#pluscat').addEventListener('click',()=>ouvre('cat','Nouvelle catégorie',{},async o=>{const id=neuf();await db.doc('cats/'+id).set({...o,t:Date.now()});if(!cats.some(c=>c.id===id))cats.push({...o,id});location.hash='cat-'+id}));
+$('#pluslien').addEventListener('click',()=>ouvre('lien','Nouveau lien',{groupe:'Autres'},o=>db.doc('liens/'+neuf()).set({...o,t:Date.now()})));
+$('#plusstrat').addEventListener('click',()=>ouvre('strat','Nouvelle stratégie',{m:fm||'Abyss'},o=>db.doc('strats/'+neuf()).set({...o,t:Date.now()})));
+$('#plusinfo').addEventListener('click',()=>{const c=cur.slice(4);ouvre('info','Nouvelle info',{},o=>db.doc('infos/'+neuf()).set({...o,cat:c,t:Date.now()}))});
+$('#modcat').addEventListener('click',()=>{const c=cats.find(c=>'cat-'+c.id===cur);if(c)ouvre('cat','Modifier la catégorie',c,o=>db.doc('cats/'+c.id).update(o))});
+const sur2=(b,fn)=>{if(b.dataset.sur){fn().catch(()=>{b.textContent='Pas supprimé'})}else{b.dataset.sur=1;const t=b.textContent;b.textContent=t==='×'?'Oui ?':'Confirmer la suppression';setTimeout(()=>{if(b.isConnected){delete b.dataset.sur;b.textContent=t}},4000)}};
+$('#supcat').addEventListener('click',e=>sur2(e.currentTarget,async()=>{const id=cur.slice(4);for(const i of infos.filter(i=>i.cat===id))await db.doc('infos/'+i.id).delete();await db.doc('cats/'+id).delete();location.hash='accueil'}));
+$('#cote').addEventListener('click',e=>{const b=e.target.closest('[data-suplien]');if(b)sur2(b,()=>db.doc('liens/'+b.dataset.suplien).delete())});
+$('#corps').addEventListener('click',async e=>{
+  const b=e.target.closest('#infos button,#strats button');if(!b)return;
+  if(b.dataset.sups)sur2(b,()=>db.doc('strats/'+b.dataset.sups).delete());
+  if(b.dataset.mods){const i=strats.find(i=>i.id===b.dataset.mods);if(i)ouvre('strat','Modifier la stratégie',i,o=>db.doc('strats/'+i.id).update(o))}
+  if('copie' in b.dataset){const c=b.closest('.fiche,.re').querySelector('code');let ok;try{await navigator.clipboard.writeText(c.textContent);ok=1}catch{const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch{}}b.textContent=ok?'Copié':'Fais Ctrl+C';setTimeout(()=>b.textContent='Copier',1600);return}
+  if(b.dataset.sup)sur2(b,()=>db.doc('infos/'+b.dataset.sup).delete());
+  if(b.dataset.mod){const i=infos.find(i=>i.id===b.dataset.mod);if(i)ouvre('info',"Modifier l'info",i,o=>db.doc('infos/'+i.id).update(o))}
+});
+route();
+(async()=>{
+  const d=await window.claude?.use?.('db');if(!d)return;db=d;
+  const u=await claude.use('user'),w=await u?.can?.('data.write');peut=w!==false;
+  $('#pluscat').hidden=$('#pluslien').hidden=!peut;claude.use('mcp').then(m=>{mcp=m;majetat()}).catch(()=>{});accueil();
+  const suit=(n,f)=>db.collection(n).orderBy('t').onSnapshot(s=>{f(s.docs.map(x=>({...x.data(),id:x.id})));const v=location.hash.slice(1);if(v.startsWith('cat-')&&cur!==v)route();else{menu();if(cur.startsWith('cat-'))cat();if(cur==='farm')farm()}},()=>{});
+  suit('prix',x=>{const l=x.find(x=>x.id==='liste');if(Array.isArray(l?.noms)){suivis=l.noms;accueil()}});suit('cats',x=>cats=x);suit('infos',x=>infos=x);suit('strats',x=>strats=x);suit('liens',x=>liens=x);
+  menu();if(cur.startsWith('cat-'))cat();if(cur==='farm')farm();
+})().catch(()=>{});
+}
+</script>
+<script>
+/*JS_REGEX*/
+</script>
+<script>
+/*JS_BOSS*/
+</script>
+</body></html>

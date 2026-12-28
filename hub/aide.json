@@ -1,0 +1,578 @@
+{
+ "mods": [
+  {
+   "k": "r",
+   "t": "Les monstres pénètrent 12 à 14 % de tes résistances élémentaires",
+   "w": "Même à 75 %, tu prends beaucoup plus cher.",
+   "b": [
+    "20 % waystones",
+    "16 % rarity"
+   ],
+   "en": "Monster Damage Penetrates (12-14)% Elemental Resistances",
+   "f": "mage p"
+  },
+  {
+   "k": "r",
+   "t": "−6 à −8 % à ton maximum de résistances",
+   "w": "Tes 75 % baissent d'autant, chaos compris.",
+   "b": [
+    "25 % waystones",
+    "10 % pack size"
+   ],
+   "en": "-(8-6)% maximum Player Resistances",
+   "f": "imum p"
+  },
+  {
+   "k": "r",
+   "t": "200 à 240 % de chance de critique en plus pour les monstres",
+   "w": "Et des critiques plus forts : tu peux mourir en un coup.",
+   "b": [
+    "15 % waystones",
+    "9 % pack size"
+   ],
+   "en": "Monsters have (200-240)% increased Critical Hit Chance",
+   "f": "ased c"
+  },
+  {
+   "k": "r",
+   "t": "15 à 19 % de dégâts en plus pour les monstres",
+   "w": "",
+   "b": [
+    "20 % waystones",
+    "25 % monstres Magic et Rare"
+   ],
+   "en": "(15-19)% increased Monster Damage",
+   "f": "ased m"
+  },
+  {
+   "k": "r",
+   "t": "Monstres 10 à 15 % plus rapides",
+   "w": "Attaque, sort et déplacement. Pire si tu joues au corps à corps et lentement.",
+   "b": [
+    "25 % waystones",
+    "9 % pack size"
+   ],
+   "en": "Monsters have (10-15)% increased Attack, Cast and Movement Speed",
+   "f": "sed at"
+  },
+  {
+   "k": "r",
+   "t": "15 à 19 % de dégâts en extra Fire",
+   "w": "",
+   "b": [
+    "15 % waystones",
+    "16 % Effectiveness"
+   ],
+   "en": "Monsters deal (15-19)% of Damage as Extra Fire",
+   "f": "xtra f"
+  },
+  {
+   "k": "r",
+   "t": "15 à 19 % de dégâts en extra Cold",
+   "w": "",
+   "b": [
+    "15 % waystones",
+    "14 % rarity"
+   ],
+   "en": "Monsters deal (15-19)% of Damage as Extra Cold",
+   "f": "tra co"
+  },
+  {
+   "k": "r",
+   "t": "15 à 19 % de dégâts en extra Lightning",
+   "w": "",
+   "b": [
+    "15 % waystones",
+    "8 % pack size"
+   ],
+   "en": "Monsters deal (15-19)% of Damage as Extra Lightning",
+   "f": "xtra l"
+  },
+  {
+   "k": "r",
+   "t": "15 à 19 % de dégâts en extra Chaos",
+   "w": "À éviter si ta résistance chaos est basse.",
+   "b": [
+    "15 % waystones",
+    "15 % rarity"
+   ],
+   "en": "Monsters deal (15-19)% of Damage as Extra Chaos",
+   "f": "tra ch"
+  },
+  {
+   "k": "o",
+   "t": "36 à 40 % de récupération de vie et d'ES en moins",
+   "w": "À éviter si tu comptes sur la régén, le leech ou l'ES.",
+   "b": [
+    "20 % waystones",
+    "15 % rarity"
+   ],
+   "en": "Players have (40-36)% less Recovery Rate of Life and Energy Shield",
+   "f": "less r"
+  },
+  {
+   "k": "o",
+   "t": "Curse Temporal Chains sur toi",
+   "w": "Tu es ralenti : à éviter si tu joues lentement ou au corps à corps.",
+   "b": [
+    "20 % waystones",
+    "8 % pack size"
+   ],
+   "en": "Players are periodically Cursed with Temporal Chains",
+   "f": "with t"
+  },
+  {
+   "k": "o",
+   "t": "Curse Elemental Weakness sur toi",
+   "w": "À éviter si tes résistances dépassent à peine 75 %.",
+   "b": [
+    "20 % waystones",
+    "13 % rarity"
+   ],
+   "en": "Players are periodically Cursed with Elemental Weakness",
+   "f": "ith el"
+  },
+  {
+   "k": "o",
+   "t": "Curse Enfeeble sur toi",
+   "w": "Tu fais moins de dégâts.",
+   "b": [
+    "20 % waystones",
+    "16 % Effectiveness"
+   ],
+   "en": "Players are periodically Cursed with Enfeeble",
+   "f": "ith en"
+  },
+  {
+   "k": "o",
+   "t": "27 à 33 % de chance de Poison",
+   "w": "Le poison passe à travers l'Energy Shield.",
+   "b": [
+    "10 % waystones",
+    "7 % pack size"
+   ],
+   "en": "Monsters have (27-33)% chance to Poison on Hit",
+   "f": "to poi"
+  },
+  {
+   "k": "o",
+   "t": "15 à 20 % de chance de Bleeding",
+   "w": "Le saignement passe à travers l'Energy Shield.",
+   "b": [
+    "10 % waystones",
+    "13 % Effectiveness"
+   ],
+   "en": "Monsters have (15-20)% chance to inflict Bleeding on Hit",
+   "f": "to inf"
+  },
+  {
+   "k": "o",
+   "t": "Les monstres cassent ton armure",
+   "w": "À éviter si ta défense, c'est l'Armour.",
+   "b": [
+    "10 % waystones",
+    "19 % monstres Magic et Rare"
+   ],
+   "en": "Monsters Break Armour equal to (25-30)% of Physical Damage dealt",
+   "f": "ters b"
+  },
+  {
+   "k": "o",
+   "t": "30 à 40 % d'Accuracy en plus pour les monstres",
+   "w": "À éviter si ta défense, c'est l'Evasion.",
+   "b": [
+    "10 % waystones",
+    "7 % pack size"
+   ],
+   "en": "Monsters have (30-40)% increased Accuracy Rating",
+   "f": "sed ac"
+  },
+  {
+   "k": "o",
+   "t": "Les monstres t'étourdissent 90 à 100 % plus vite",
+   "w": "À éviter si tu te fais déjà stun.",
+   "b": [
+    "15 % waystones",
+    "13 % Effectiveness"
+   ],
+   "en": "Monsters have (90-100)% increased Stun Buildup",
+   "f": "stun b"
+  },
+  {
+   "k": "o",
+   "t": "100 à 119 % d'altérations élémentaires en plus sur toi",
+   "w": "Plus d'Ignite, de Chill, de Freeze et de Shock.",
+   "b": [
+    "15 % waystones",
+    "11 % rarity"
+   ],
+   "en": "Monster have (100-119)% increased Elemental Ailment Application",
+   "f": "ster h"
+  },
+  {
+   "k": "o",
+   "t": "30 à 35 % de charges de flask en moins",
+   "w": "À éviter si tu vis sur tes flasks.",
+   "b": [
+    "15 % waystones",
+    "7 % pack size"
+   ],
+   "en": "Players gain (35-30)% reduced Flask Charges",
+   "f": "yers g"
+  },
+  {
+   "k": "o",
+   "t": "Cooldowns 25 à 30 % plus lents",
+   "w": "À éviter si ton skill principal a un cooldown.",
+   "b": [
+    "15 % waystones",
+    "12 % rarity"
+   ],
+   "en": "Players have (30-25)% less Cooldown Recovery Rate",
+   "f": "less c"
+  },
+  {
+   "k": "o",
+   "t": "Sol en feu par endroits",
+   "w": "",
+   "b": [
+    "15 % waystones",
+    "15 % Effectiveness"
+   ],
+   "en": "Area has patches of Ignited Ground",
+   "f": "of ign"
+  },
+  {
+   "k": "o",
+   "t": "Sol gelé par endroits",
+   "w": "Tu es ralenti dessus.",
+   "b": [
+    "15 % waystones",
+    "12 % rarity"
+   ],
+   "en": "Area has patches of Chilled Ground",
+   "f": "of chi"
+  },
+  {
+   "k": "o",
+   "t": "Sol électrifié par endroits",
+   "w": "Tu prends plus de dégâts dessus.",
+   "b": [
+    "15 % waystones",
+    "7 % pack size"
+   ],
+   "en": "Area has patches of Shocked Ground",
+   "f": "of sho"
+  },
+  {
+   "k": "g",
+   "t": "30 à 34 % de résistances élémentaires pour les monstres",
+   "w": "À éviter en build élémentaire.",
+   "b": [
+    "10 % waystones",
+    "14 % rarity"
+   ],
+   "en": "+(30-34)% Monster Elemental Resistances",
+   "f": "ter el"
+  },
+  {
+   "k": "g",
+   "t": "20 à 25 % de vie en plus pour les monstres",
+   "w": "",
+   "b": [
+    "15 % waystones",
+    "23 % monstres Magic et Rare"
+   ],
+   "en": "(20-25)% more Monster Life",
+   "f": "ore mo"
+  },
+  {
+   "k": "g",
+   "t": "Monstres avec de l'Armour",
+   "w": "À éviter en build physique.",
+   "b": [
+    "15 % waystones",
+    "18 % monstres Magic et Rare"
+   ],
+   "en": "Monsters are Armoured",
+   "f": "are ar"
+  },
+  {
+   "k": "g",
+   "t": "Monstres avec de l'Evasion",
+   "w": "À éviter si tu manques d'Accuracy.",
+   "b": [
+    "15 % waystones",
+    "6 % pack size"
+   ],
+   "en": "Monsters are Evasive",
+   "f": "are ev"
+  },
+  {
+   "k": "g",
+   "t": "Monstres avec de l'Energy Shield",
+   "w": "",
+   "b": [
+    "15 % waystones",
+    "13 % rarity"
+   ],
+   "en": "Monsters gain (12-25)% of maximum Life as Extra maximum Energy Shield",
+   "f": "ters g"
+  },
+  {
+   "k": "g",
+   "t": "Monstres plus durs à stun et à enflammer, geler ou électriser",
+   "w": "À éviter si ton build en dépend.",
+   "b": [
+    "10 % waystones",
+    "13 % Effectiveness"
+   ],
+   "en": "Monsters have (60-69)% increased Stun Threshold",
+   "f": "stun t"
+  },
+  {
+   "k": "g",
+   "t": "Tes critiques font 26 à 30 % de dégâts bonus en moins",
+   "w": "À éviter en build critique.",
+   "b": [
+    "10 % waystones",
+    "18 % monstres Magic et Rare"
+   ],
+   "en": "Monsters take (26-30)% reduced Extra Damage from Critical Hits",
+   "f": "ters t"
+  },
+  {
+   "k": "g",
+   "t": "Tes curses font 40 à 50 % d'effet en moins",
+   "w": "À éviter en build curse.",
+   "b": [
+    "10 % waystones",
+    "10 % rarity"
+   ],
+   "en": "(50-40)% less effect of Curses on Monsters",
+   "f": "less e"
+  }
+ ],
+ "omens": [
+  [
+   "Orb of Annulment",
+   [
+    [
+     "Omen of Light",
+     "Enlève seulement un mod Desecrated."
+    ],
+    [
+     "Omen of Sinistral Annulment",
+     "Enlève seulement un préfixe."
+    ],
+    [
+     "Omen of Dextral Annulment",
+     "Enlève seulement un suffixe."
+    ],
+    [
+     "Omen of Greater Annulment",
+     "Enlève deux mods."
+    ]
+   ]
+  ],
+  [
+   "Chaos Orb",
+   [
+    [
+     "Omen of Whittling",
+     "Enlève le mod au niveau le plus bas."
+    ],
+    [
+     "Omen of Sinistral Erasure",
+     "Enlève seulement un préfixe, puis ajoute un mod au hasard."
+    ],
+    [
+     "Omen of Dextral Erasure",
+     "Enlève seulement un suffixe, puis ajoute un mod au hasard."
+    ]
+   ]
+  ],
+  [
+   "Exalted Orb",
+   [
+    [
+     "Omen of Greater Exaltation",
+     "Ajoute deux mods au lieu d'un."
+    ],
+    [
+     "Omen of Sinistral Exaltation",
+     "Ajoute seulement un préfixe."
+    ],
+    [
+     "Omen of Dextral Exaltation",
+     "Ajoute seulement un suffixe."
+    ],
+    [
+     "Omen of Homogenising Exaltation",
+     "Ajoute un mod du même type qu'un mod déjà présent."
+    ],
+    [
+     "Omen of Catalysing Exaltation",
+     "Consomme la qualité de Catalyst pour augmenter la chance du type de mod qui correspond."
+    ]
+   ]
+  ],
+  [
+   "Regal Orb",
+   [
+    [
+     "Omen of Sinistral Coronation",
+     "Ajoute seulement un préfixe."
+    ],
+    [
+     "Omen of Dextral Coronation",
+     "Ajoute seulement un suffixe."
+    ],
+    [
+     "Omen of Homogenising Coronation",
+     "Ajoute un mod du même type qu'un mod déjà présent."
+    ]
+   ]
+  ],
+  [
+   "Orb of Alchemy",
+   [
+    [
+     "Omen of Sinistral Alchemy",
+     "Donne le maximum de préfixes."
+    ],
+    [
+     "Omen of Dextral Alchemy",
+     "Donne le maximum de suffixes."
+    ]
+   ]
+  ],
+  [
+   "Orb of Chance",
+   [
+    [
+     "Omen of Chance",
+     "L'objet n'est pas détruit si ça rate."
+    ],
+    [
+     "Omen of the Ancients",
+     "Donne un unique au hasard du même type d'objet."
+    ]
+   ]
+  ],
+  [
+   "Divine Orb",
+   [
+    [
+     "Omen of Sanctification",
+     "Sur un rare : le sanctifie."
+    ],
+    [
+     "Omen of the Blessed",
+     "Relance seulement les implicites."
+    ]
+   ]
+  ],
+  [
+   "Vaal Orb",
+   [
+    [
+     "Omen of Corruption",
+     "Il se passe toujours quelque chose : jamais de corruption sans effet."
+    ]
+   ]
+  ],
+  [
+   "Essence ou Alloy",
+   [
+    [
+     "Omen of Sinistral Crystallisation",
+     "Avec une Perfect Essence, une essence corrompue ou un Alloy : enlève seulement un préfixe."
+    ],
+    [
+     "Omen of Dextral Crystallisation",
+     "Avec une Perfect Essence, une essence corrompue ou un Alloy : enlève seulement un suffixe."
+    ]
+   ]
+  ],
+  [
+   "Desecration (os d'Abyss)",
+   [
+    [
+     "Omen of Abyssal Echoes",
+     "Quand tu révèles les mods, tu peux relancer les choix une fois."
+    ],
+    [
+     "Omen of Sinistral Necromancy",
+     "Ajoute seulement un préfixe."
+    ],
+    [
+     "Omen of Dextral Necromancy",
+     "Ajoute seulement un suffixe."
+    ],
+    [
+     "Omen of the Liege",
+     "Arme ou bijou : garantit un mod Amanamu."
+    ],
+    [
+     "Omen of the Blackblooded",
+     "Arme ou bijou : garantit un mod Kurgal."
+    ],
+    [
+     "Omen of the Sovereign",
+     "Arme ou bijou : garantit un mod Ulaman."
+    ],
+    [
+     "Omen of Putrefaction",
+     "Remplace tout par jusqu'à 6 mods à révéler, et corrompt l'objet."
+    ]
+   ]
+  ],
+  [
+   "En map",
+   [
+    [
+     "Omen of the Hunt",
+     "Le prochain monstre possédé tué libère tous les Azmeri Spirits."
+    ],
+    [
+     "Omen of Secret Compartments",
+     "Le prochain Strongbox peut être ouvert une deuxième fois."
+    ],
+    [
+     "Omen of Reinforcements",
+     "Le prochain Rogue Exile appelle un allié."
+    ],
+    [
+     "Omen of Answered Prayers",
+     "Le prochain Shrine donne un effet de plus."
+    ],
+    [
+     "Omen of Amelioration",
+     "Tu perds 75 % d'XP en moins à ta prochaine mort."
+    ],
+    [
+     "Omen of Resurgence",
+     "À Low Life : vie, mana et ES remontent au maximum."
+    ],
+    [
+     "Omen of Refreshment",
+     "À Low Life : flasks et charms rechargés."
+    ]
+   ]
+  ],
+  [
+   "Vendeur",
+   [
+    [
+     "Omen of Gambling",
+     "50 % de chance que ton prochain Gamble soit gratuit, et l'omen reste."
+    ],
+    [
+     "Omen of Bartering",
+     "Le vendeur se trompe sur la valeur en Gold du prochain objet que tu lui vends."
+    ]
+   ]
+  ]
+ ]
+}

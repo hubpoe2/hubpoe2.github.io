@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Boss PoE2 : drops et prix</title>
+<meta name="claude:search" content="Liste des {{N}} boss farmables de Path of Exile 2 (1.0, ligue Conquerors of Wraeclast) : invitation et son coût, drops, chances connues et prix estimés. Filtres par mécanique, tri par coût ou meilleur drop, recherche d'objet. Portrait et couleur par boss, en-tête bleu nuit et or. Autres noms : boss loot table, boss drops, pinnacle boss, uber.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dfe4ef,#14172a);--ink:light-dark(#1b1f33,#e9ebf5);--soft:light-dark(#4b5270,#b3b9d2);--mix:light-dark(#fff,#1a1e33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:176px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+header,main,footer,nav{padding-inline:max(16px,calc((100vw - 1100px)/2))}
+header{background:#1e2235;color:#d5daea;padding-block:22px 12px}
+h1{margin:0;font-size:36px;line-height:1.05;font-weight:800;color:#f2c14e}
+header p{margin:8px 0 0;max-width:68ch}
+nav{position:sticky;top:0;z-index:2;background:#1e2235;padding-block:8px 10px;display:grid;gap:8px}
+.row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+button,input,select{font:700 16px "Alegreya Sans",system-ui,sans-serif;min-height:44px;border:0;border-radius:6px;color:#fff;background:#353b58;padding:0 14px}
+nav button,nav select{flex:none;cursor:pointer}
+nav input{flex:1 1 180px;font-weight:500}nav input::placeholder{color:#c3c9de}
+button[aria-pressed=true]{background:#f2c14e;color:#1e2235}
+#bosses a{flex:none;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 6px;border-radius:6px;background:var(--c);color:#fff;font-weight:700;font-size:16px;text-decoration:none}
+#bosses img{width:36px;height:40px;object-fit:contain}
+:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+section{margin-top:22px;border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--c) 16%,var(--mix))}
+.tete{display:grid;grid-template-columns:190px minmax(0,1fr);background:var(--c);color:#fff}
+.port{position:relative;display:flex;align-items:center;justify-content:center;gap:0;padding:8px;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--c) 60%,#fff) 0,var(--c) 72%)}
+.port img{flex:1;height:170px;object-fit:contain}
+.port img.photo{border-radius:8px;object-fit:cover}
+.info{padding:14px 16px 14px 12px}
+h2{margin:0;font-size:27px;line-height:1.1;font-weight:800}
+.gr{font-size:15px;font-weight:500}
+.info p{margin:6px 0 0;max-width:75ch}
+.chif{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chif div{flex:1 1 170px;background:#0004;border-radius:8px;padding:7px 12px}
+.chif span{display:block;font-size:15px}
+.chif b{display:block;font-size:23px;line-height:1.15;font-weight:800}
+.bloc{padding:12px 16px}
+.bloc+.bloc{border-top:1px solid color-mix(in srgb,var(--c) 35%,var(--mix))}
+h3{margin:0 0 6px;font-size:18px}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 28px}
+li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:50px;padding:3px 0}
+.ic{width:40px;height:40px;background-image:url(img/objets.webp);background-size:480px auto}
+.n{font-weight:700;line-height:1.2}.n small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+.p{text-align:right;font-weight:800;font-size:18px;white-space:nowrap}
+.p small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.haut .p{background:#f2c14e;color:#1e2235;border-radius:6px;padding:3px 9px}.haut .p small{color:#1e2235}
+li.trouve .n{text-decoration:underline;text-decoration-color:#d99a00;text-decoration-thickness:3px;text-underline-offset:3px}
+.note{margin:0;padding:0 16px 14px;color:var(--soft);font-size:16px}
+#vide{padding:40px 0;font-size:20px}
+footer{padding-block:26px 40px}footer h2{font-size:21px}footer p{margin:6px 0 0;max-width:75ch}footer a{color:inherit}
+@media(min-width:1000px){#groupes button{padding-inline:10px;font-size:15px}#groupes{gap:6px}}
+@media(max-width:700px){ul{grid-template-columns:minmax(0,1fr)}.tete{grid-template-columns:104px minmax(0,1fr)}.port{align-items:start;padding:10px 2px}.port.duo{flex-direction:column}.port img{width:100%;flex:none;height:130px}h2{font-size:22px}.info{padding-left:8px}.chif div{flex-basis:120px;padding:6px 9px}.chif b{font-size:20px}h1{font-size:30px}.bloc{padding-inline:12px}#outils{flex-wrap:wrap;overflow:visible}nav input{flex-basis:100%}html{scroll-padding-top:228px}#outils button,#outils select{flex:1;padding-inline:8px}}
+@media(max-height:560px){nav{position:static}html{scroll-padding-top:0}}
+</style></head><body>
+<header><h1>Boss PoE2 : drops et prix</h1>
+<p>{{N}} boss farmables, ce qu'ils lâchent et ce que coûte l'entrée. Prix du {{DATE}}, ligue Conquerors of Wraeclast softcore trade. 1 divine = {{TAUX}} chaos.</p></header>
+<nav aria-label="Filtres"><div class="row" id="groupes"></div>
+<div class="row" id="outils"><input id="q" type="search" placeholder="Chercher un boss ou un objet" aria-label="Chercher un boss ou un objet"><select id="tri" aria-label="Trier"><option value="def">Tri : mécanique</option><option value="best">Tri : meilleur drop</option><option value="cout">Tri : entrée la moins chère</option><option value="net">Tri : garanti moins entrée</option></select><button id="cher" type="button" aria-pressed="false">15 c et plus</button></div>
+<div class="row" id="bosses"></div></nav>
+<main id="liste"></main>
+<footer><h2>À savoir</h2>
+<p>Ce sont des estimations. Uniques : prix demandé le plus bas pour la version de base (les versions Runemastered valent souvent plus). Invitations, gemmes et monnaies : cours du Currency Exchange. « Peu d'offres » : prix fragile, regarde le trade avant de vendre.</p>
+<p>« Non identifié » : pour les uniques dont la valeur dépend du tirage, le prix affiché est celui de l'objet non identifié, relevé sur le trade. Identifié, il peut valoir beaucoup moins ou beaucoup plus.</p>
+<p>GGG ne publie pas les chances de drop. Les pourcentages sont des estimations de joueurs, les raretés viennent de Maxroll. Sans pourcentage, personne n'a publié d'estimation.</p>
+<p>« Garanti moins entrée » ne compte que les objets garantis à prix connu, jamais le tirage.</p>
+<p>Sources : <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/fragments">poe.ninja</a> (prix), <a href="https://maxroll.gg/poe2/resources/boss-loot-table-cheat-sheet">Maxroll</a>, <a href="https://exilescope.com/bosses/">ExileScope</a>, <a href="https://dadsofexile.com/boss-drops">Dads of Exile</a>, <a href="https://conquestcapped.com/guides/path-of-exile-2/vessel-of-kulemak/">ConquestCapped</a>, <a href="https://game8.co/games/Path-of-Exile-2">Game8</a> et <a href="https://cfnboost.com/blog/path-of-exile-2">CFNBoost</a> (drops), <a href="https://www.pathofkalandra.com/poe2/bosses">Path of Kalandra</a> (chances). Portraits : <a href="https://gamingwithdaopa.ellatha.com/poe2/wiki/bosses/">DaOpa</a> et <a href="https://game8.co/games/Path-of-Exile-2/archives/486754">Game8</a>. Images © Grinding Gear Games.</p></footer>
+<script>
+{
+const D=/*DATA*/;
+const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ch=D.rates.chaos,val=n=>D.items[n][0],nb=(x,d)=>x.toLocaleString('fr-FR',{maximumFractionDigits:d});
+const prix=v=>v==null?'–':v>=1?nb(v,v<10?1:0)+' div':v*ch>=1?nb(v*ch,0)+' c':'moins de 1 c';
+const som=L=>L.reduce((s,x)=>s+x,0),G=Object.fromEntries(D.groupes);
+const plie=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/’/g,"'");
+D.boss.forEach((b,i)=>{
+  b.i=i;b.id='boss-'+plie(b.nom).split(/[,(]| et /)[0].trim().replace(/[^a-z0-9]+/g,'-');
+  b.prixE=b.cout.length?som(b.cout.map(([q,n])=>q*val(n))):null;
+  b.gar=som(b.g.map(d=>val(d[0])||0));b.tous=[...b.g,...b.u,...b.b];
+  b.best=b.tous.filter(d=>!D.monde.some(m=>m[0]===d[0])).reduce((m,d)=>(val(d[0])||0)>(val(m[0])||0)?d:m);
+  b.txt=plie([b.nom,G[b.gr],b.acces,...b.cout.map(c=>c[1])].join(' '));
+});
+const icone=n=>{const k=D.items[n][1];return k<0?'<span></span>':`<span class="ic" style="background-position:${-(k%D.w)*40}px ${-Math.floor(k/D.w)*40}px"></span>`};
+const ligne=(n,sous,v,q,mark)=>`<li class="${val(n)>=5?'haut':''} ${mark?'trouve':''}">${icone(n)}<span class="n">${q>1?q+' × ':''}${esc(n)}${sous?`<small>${esc(sous)}</small>`:''}</span><span class="p">${prix(v)}${D.items[n][2]?`<small>peu d'offres</small>`:''}</span></li>`;
+let gr='',q='',cher=false,tri='def';
+const bloc=(t,L)=>{L=L.filter(d=>!cher||(val(d[0])||0)*ch>=15).sort((a,b)=>(val(b[0])||0)-(val(a[0])||0));
+  return L.length?`<div class="bloc"><h3>${t}</h3><ul>${L.map(d=>ligne(d[0],[d[1],D.items[d[0]][3]!=null?'non identifié'+(D.items[d[0]][3]?' ; identifié dès '+prix(D.items[d[0]][3]):''):'',d[2]].filter(Boolean).join(' ; '),val(d[0]),1,q&&plie(d[0]).includes(q))).join('')}</ul></div>`:''};
+const carte=b=>{
+  const net=b.prixE!=null&&b.gar?b.gar-b.prixE:null;
+  return `<section id="${b.id}" style="--c:${b.c}"><div class="tete"><div class="port${b.img.length>1?' duo':''}">${b.img.map(f=>`<img src="img/${f}.webp" alt="" loading="lazy"${/^[a-z]+$/.test(f)?' class="photo"':''}>`).join('')}</div><div class="info"><h2>${esc(b.nom)}</h2><span class="gr">${esc(G[b.gr])}</span><p>${esc(b.acces)}</p><div class="chif"><div><span>Entrée</span><b>${b.prixE==null?(b.gr!=='epreuves'?'sans invitation':b.nom.startsWith('Zarokh')?'Djinn Barya':'Inscribed Ultimatum'):prix(b.prixE)}</b></div>${net!=null?`<div><span>Garanti moins entrée</span><b>${Math.abs(net)*ch<1?'environ 0':(net<0?'−':'+')+prix(Math.abs(net))}</b></div>`:''}<div><span>Meilleur drop : ${esc(b.best[0])}</span><b>${prix(val(b.best[0]))}</b></div></div></div></div>
+  ${b.cout.length?`<div class="bloc"><h3>Invitation</h3><ul>${b.cout.map(([k,n])=>ligne(n,k>1?prix(val(n))+' pièce':'',k*val(n),k,q&&plie(n).includes(q))).join('')}</ul></div>`:''}
+  ${bloc('Toujours',b.g)}${bloc(b.g.length?'Et un parmi':'Un parmi',b.u)}${bloc('Avec de la chance',b.b)}
+  ${b.note||b.plus?`<p class="note">${esc([b.plus,b.note].filter(Boolean).join(' '))}</p>`:''}</section>`};
+const rendre=()=>{
+  let L=D.boss.filter(b=>(!gr||b.gr===gr)&&(!q||b.txt.includes(q)||b.tous.some(d=>plie(d[0]).includes(q))));
+  if(cher)L=L.filter(b=>b.tous.some(d=>(val(d[0])||0)*ch>=15));
+  const inf=Infinity;
+  if(tri==='best')L.sort((a,b)=>(val(b.best[0])||0)-(val(a.best[0])||0));
+  if(tri==='cout')L.sort((a,b)=>(a.prixE??inf)-(b.prixE??inf));
+  if(tri==='net')L.sort((a,b)=>(b.prixE==null?-inf:b.gar-b.prixE)-(a.prixE==null?-inf:a.gar-a.prixE)||a.i-b.i);
+  const M=gr?[]:D.monde.filter(d=>!q||plie(d[0]).includes(q)),mb=bloc('2 div et plus',M);
+  const mc=mb?`<section id="partout" style="--c:#4A5068"><div class="tete" style="display:block"><div class="info" style="padding-left:16px"><h2>Uniques chers sans boss attitré</h2><p>Ils peuvent tomber sur un boss, mais aussi ailleurs : inutile de farmer un boss précis pour eux.</p></div></div>${mb}</section>`:'';
+  $('#liste').innerHTML=L.map(carte).join('')+mc||'<p id="vide">Aucun boss ne correspond. Efface la recherche ou choisis « Tous ».</p>';
+  $('#bosses').innerHTML=(mc?'<a href="#partout" style="--c:#4A5068;padding-left:14px">Sans boss</a>':'')+L.map(b=>`<a href="#${b.id}" style="--c:${b.c}"><img src="img/${b.img[0]}.webp" alt="">${esc(b.nom.split(/[,(]/)[0].trim())}</a>`).join('');
+};
+$('#groupes').innerHTML=[['','Tous'],...D.groupes].map(([k,n])=>`<button type="button" data-g="${k}" aria-pressed="${!k}">${esc(n)}</button>`).join('');
+const haut=()=>{const y=$('header').offsetHeight;if(scrollY>y)scrollTo(0,y)};
+$('#groupes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gr=b.dataset.g;document.querySelectorAll('#groupes button').forEach(x=>x.setAttribute('aria-pressed',x===b));rendre();$('#bosses').scrollLeft=0;haut()});
+$('#q').addEventListener('input',e=>{q=plie(e.target.value.trim());rendre();haut()});
+$('#tri').addEventListener('change',e=>{tri=e.target.value;rendre();haut()});
+$('#cher').addEventListener('click',e=>{cher=!cher;e.currentTarget.setAttribute('aria-pressed',cher);rendre();haut()});
+rendre();
+if(location.hash.startsWith('#boss-'))document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+</script></body></html>

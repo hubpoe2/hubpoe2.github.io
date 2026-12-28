@@ -1,0 +1,42 @@
+name: Site et prix
+on:
+  schedule:
+    - cron: "17 * * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/cache@v6
+        with:
+          path: /tmp/ic*
+          key: icones-${{ github.run_id }}
+          restore-keys: icones-
+      - run: pip install -q pillow==13.0.0
+      - run: sh construire.sh
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          name: site-${{ github.run_attempt }}
+          path: _site
+      - id: pages
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: site-${{ github.run_attempt }}

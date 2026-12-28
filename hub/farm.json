@@ -1,0 +1,1203 @@
+{
+ "meca": {
+  "Tablettes": {
+   "c": "#8A6000",
+   "tab": "Irradiated"
+  },
+  "Abyss": {
+   "c": "#3F6B1C",
+   "tab": "Abyss"
+  },
+  "Ritual": {
+   "c": "#6D4C41",
+   "tab": "Ritual"
+  },
+  "Expedition": {
+   "c": "#0E6E8C",
+   "tab": "Expedition"
+  },
+  "Breach": {
+   "c": "#7B3FB0",
+   "tab": "Breach"
+  },
+  "Delirium": {
+   "c": "#5C6470",
+   "tab": "Delirium"
+  },
+  "Temple": {
+   "c": "#B4541A",
+   "tab": "Temple"
+  },
+  "Boss": {
+   "c": "#A3211A",
+   "tab": "Irradiated"
+  },
+  "Essence": {
+   "c": "#1F5FBF",
+   "tab": "Irradiated"
+  }
+ },
+ "strats": [
+  {
+   "id": "tablettes",
+   "m": "Tablettes",
+   "nom": "Farm de tablettes",
+   "but": "Ramasser un maximum de tablettes de toutes les mécaniques, puis vendre ou finir celles que tes regex allument.",
+   "budget": "Petit",
+   "tabs": [
+    {
+     "q": 3,
+     "t": "Irradiated",
+     "mods": [
+      "*Increased Quantity of Waystones found (30 à 40 %)",
+      "*Increased Effectiveness of Monsters (10 à 15 %)",
+      "En bonus : Rare Monsters, Monster Rarity, Rarity of Items"
+     ],
+     "re": "\"irrad\" \"nes f\" \"ess$\"",
+     "note": "Que des Irradiated : elles laissent apparaître des mécaniques au hasard, et ce sont leurs monstres qui lâchent les tablettes."
+    }
+   ],
+   "map": {
+    "mods": [
+     "*Waystone Drop Chance 100 %+",
+     "*Monster Effectiveness 29 %+",
+     "Tier 15 corrompue, 6 mods pour poser 3 tablettes"
+    ],
+    "re": "\"p chance.+[1-9]..%\" \"r eff.+(29|[3-9].)%\"",
+    "note": "Avant de la corrompre, tu peux y mettre des Liquid Disgust (environ 1 c pièce) : 30 % de tablettes en plus, contre 18 % de Delirious."
+   },
+   "atlas": [
+    "*60 % de tablettes en plus dans les maps de montagne",
+    "*Océans et îles comptent aussi comme montagne",
+    "*2 fois 10 % de tablettes en plus, avec plus de mods sur les Rares",
+    "25 % d'Effectiveness en plus sur les monstres, et 25 % sur les Rares",
+    "Les Irradiated peuvent tomber"
+   ],
+   "jeu": "Ne fais que des montagnes, des îles et des océans, sans les Grand Expeditions. Prends les maps avec une mécanique visible, et finis chaque Breach, Ritual, Abyss et Expedition. Les tours de Précurseurs donnent aussi une tablette.",
+   "vente": [
+    "*Allumée par une regex de vente : mets-la en vente telle quelle",
+    "Magique allumée par « Magique à garder » : Regal puis Exalted",
+    "Le reste : Orb of Alchemy, ou 3 tablettes au Reforging Bench pour en avoir une nouvelle"
+   ],
+   "loot": [],
+   "tabl": [
+    "Expedition",
+    "Irradiated",
+    "Ritual",
+    "Abyss",
+    "Breach",
+    "Delirium",
+    "Temple"
+   ],
+   "gain": "environ 24 div/h",
+   "cout": "3 à 4 c par map",
+   "base": "100 maps, à 8 maps par heure",
+   "src": [
+    "ExileScope",
+    "https://exilescope.com/atlas/tablet-farming/",
+    "games.gg",
+    "https://games.gg/path-of-exile-2/guides/path-of-exile-2-irradiated-tablet-farm-guide/",
+    "ExileDB",
+    "https://exiledb.com/atlas/tree",
+    "vaal.tools",
+    "https://vaal.tools/mechanics/tablets/"
+   ],
+   "master": "Jado",
+   "mast": {
+    "pts": [
+     3,
+     7
+    ],
+    "fin": [
+     4,
+     12
+    ],
+    "note": "La map change, mais elle garde le bonus de montagne."
+   }
+  },
+  {
+   "id": "abyss-depths",
+   "m": "Abyss",
+   "nom": "Abyssal Depths",
+   "but": "Descendre dans un maximum de Depths : c'est là que tombent les Omens.",
+   "budget": "Petit",
+   "tabs": [
+    {
+     "q": 3,
+     "t": "Abyss",
+     "mods": [
+      "*Increased chance to lead to an Abyssal Depths",
+      "*Increased Monster Rarity (15 à 20 %)",
+      "*Ou increased number of Rare Monsters (25 à 35 %)",
+      "En bonus : 2 à 3 additional Rare Monsters from Abysses, ou Abyssal Modifiers"
+     ],
+     "re": "\"abyss t\" \"hs$\" \"r rarity|f rare m\"",
+     "note": "Les Abysses en plus passent après : ils ajoutent des pits, pas de meilleurs Depths."
+    }
+   ],
+   "map": {
+    "mods": [
+     "*Monster Rarity 30 %+",
+     "*Monster Effectiveness 10 %+, vise 30 %",
+     "Tier 15 corrompue, 6 mods"
+    ],
+    "re": "\"r rarity.+[3-9].%\" \"r eff.+[1-9].%\"",
+    "note": "Avec le nœud Close to the Surface, les mods de la waystone s'appliquent dans les Depths."
+   },
+   "atlas": [
+    "*Les mods de ta waystone s'appliquent dans les Depths",
+    "*50 % de chance en plus de trouver des Omens d'Abyss",
+    "10 % d'Effectiveness par pit fermé, jusqu'à 100 %",
+    "Faction Amanamu dans les Abysses, pour les Omens et les invitations de Kulemak"
+   ],
+   "jeu": "Ferme tous les pits, entre dans chaque Depths et tue le dernier Rare.",
+   "loot": [
+    "Omen of Light",
+    "Kulemak's Invitation",
+    "Omen of Abyssal Echoes"
+   ],
+   "gain": "20 à 22 div/h",
+   "cout": "1 c par map",
+   "base": "20 maps",
+   "src": [
+    "Farm of Exile",
+    "https://farmofexile.com/poe2/article/amanamu-abyss-farming-for-omens-and-invitations",
+    "ConquestCapped",
+    "https://conquestcapped.com/guides/path-of-exile-2/abyss-farming/",
+    "Guides Factory",
+    "https://guides-factory.com/guides/poe2-abyss-farming-guide",
+    "Odealo",
+    "https://odealo.com/articles/path-of-exile-2-abyss-guide"
+   ],
+   "master": "Doryani",
+   "mast": {
+    "pts": [
+     3,
+     4
+    ],
+    "fin": [
+     7,
+     11
+    ],
+    "note": "Il renforce les mods de la waystone, ceux qui agissent dans les Depths."
+   }
+  },
+  {
+   "id": "abyss-rares",
+   "m": "Abyss",
+   "nom": "Rares en surface",
+   "but": "Tuer un maximum de Rares avec des Abyssal Modifiers : ceux d'Amanamu's Void donnent l'Omen of Light.",
+   "budget": "Gros",
+   "tabs": [
+    {
+     "q": 3,
+     "t": "Abyss",
+     "mods": [
+      "*Increased chance to have Abyssal Modifiers",
+      "*Effectiveness for each closed Pit",
+      "*2 à 3 additional Rare Monsters from Abysses",
+      "Rare Monsters et Monster Rarity en préfixe",
+      "Chance de quatre Abysses en plus",
+      "Additional random Modifiers, si tu as le budget"
+     ],
+     "re": "\"abyss t\" \"ssal mod|ed pit|m abysses\"",
+     "note": ""
+    }
+   ],
+   "map": {
+    "mods": [
+     "*Monster Rarity 30 %+",
+     "Monster Effectiveness",
+     "Tier 15, 6 à 8 mods"
+    ],
+    "re": "\"r rarity.+[3-9].%\""
+   },
+   "atlas": [
+    "*10 % d'Effectiveness par pit fermé, jusqu'à 100 %",
+    "50 % de chance en plus de trouver des Omens d'Abyss",
+    "Faction Amanamu dans les Abysses"
+   ],
+   "jeu": "Ferme tous les pits avant de tuer les gros Rares. Fais sortir les Amanamu's Void de leur nuage avant de les tuer.",
+   "loot": [
+    "Omen of Light",
+    "Omen of Abyssal Echoes"
+   ],
+   "gain": "",
+   "cout": "",
+   "base": "",
+   "src": [
+    "BuildExile, arbres de Fubgun",
+    "https://buildexile.ru/en/poe2/guides/atlas-trees-fubgun/",
+    "ConquestCapped",
+    "https://conquestcapped.com/guides/path-of-exile-2/abyss-farming/",
+    "OnlyFarms",
+    "https://onlyfarms.gg/guides/how-to-farm-over-100-divines-per-hour-in-path-of-exile-2/",
+    "GAMES.GG",
+    "https://games.gg/path-of-exile-2/guides/path-of-exile-2-best-abyss-tablets-tier-list/"
+   ],
+   "master": "Jado",
+   "mast": {
+    "pts": [
+     7
+    ],
+    "fin": [
+     1,
+     4,
+     11
+    ],
+    "note": "Prends plutôt Hilda si tu mélanges les types de tablettes."
+   }
+  },
+  {
+   "id": "abyss-exiles",
+   "m": "Abyss",
+   "nom": "Rogue Exiles en ville",
+   "but": "Remplir une ville d'Abysses et de Rogue Exiles pour les Heart of the Well et les divines.",
+   "budget": "Gros",
+   "tabs": [
+    {
+     "q": 1,
+     "t": "Abyss",
+     "nom": "Unforeseen Consequences",
+     "mods": [
+      "*14 à 18 Abysses en plus, map envahie",
+      "Unique, 1 seule utilisation"
+     ]
+    },
+    {
+     "q": 3,
+     "t": "Irradiated",
+     "nom": "3 tablettes de types différents",
+     "mods": [
+      "*Map is inhabited by 1 additional Rogue Exile"
+     ],
+     "re": "\"inhab\"",
+     "note": "Prends des types autres qu'Abyss, elles sont moins chères."
+    }
+   ],
+   "map": {
+    "mods": [
+     "*Monster Rarity 30 %+",
+     "Tier 15, 8 mods",
+     "Map de ville : 4 emplacements de tablette"
+    ],
+    "re": "\"r rarity.+[3-9].%\""
+   },
+   "atlas": [
+    "*300 % de chance en plus d'avoir des Rogue Exiles, et tout ce qui les améliore",
+    "*10 % d'Effectiveness par pit fermé, jusqu'à 100 %",
+    "50 % de chance en plus de trouver des Omens d'Abyss",
+    "Faction Ulaman dans les Abysses"
+   ],
+   "jeu": "Vide chaque Depths et ouvre tous les coffres. Depuis la 1.0, un Exile près d'un Abyss ne devient pas toujours Lichborn.",
+   "loot": [
+    "Omen of Light",
+    "Heart of the Well",
+    "Omen of Abyssal Echoes"
+   ],
+   "gain": "16,5 à 21 div/h",
+   "cout": "1,9 div par map",
+   "base": "30 maps",
+   "src": [
+    "Farm of Exile",
+    "https://farmofexile.com/poe2/article/abyss-city-farm-with-ulaman",
+    "ConquestCapped",
+    "https://conquestcapped.com/guides/path-of-exile-2/abyss-farming/"
+   ],
+   "master": "Hilda",
+   "mast": {
+    "pts": [
+     1,
+     8
+    ],
+    "fin": [
+     4,
+     10
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "abyss-coffres",
+   "m": "Abyss",
+   "nom": "Coffres de monnaie",
+   "but": "Faire sortir un maximum de coffres des pits pour la monnaie brute.",
+   "budget": "Petit",
+   "tabs": [
+    {
+     "q": 3,
+     "t": "Abyss",
+     "mods": [
+      "*Abyss Pits are twice as likely to have Rewards",
+      "*Abysses en plus",
+      "Rarity of Items"
+     ],
+     "re": "\"abyss t\" \"twice\"",
+     "note": "Deux tablettes avec « twice as likely » suffisent à atteindre 100 %."
+    }
+   ],
+   "map": {
+    "mods": [
+     "*Item Rarity 40 %+",
+     "Tier 15 corrompue, 6 mods"
+    ],
+    "re": "\"m rarity.+[4-9].%\""
+   },
+   "atlas": [
+    "*Faction Ulaman, avec les coffres d'Abyss changés en Currency Chests",
+    "*Les gros coffres deviennent des Abyssal Strongboxes",
+    "1 pit de plus par Abyss, et 10 à 30 % de chance d'en avoir 2 à 4 de plus"
+   ],
+   "jeu": "Ferme chaque pit et ouvre tous les coffres, sans t'attarder sur le reste.",
+   "loot": [
+    "Divine Orb",
+    "Perfect Exalted Orb",
+    "Fracturing Orb"
+   ],
+   "gain": "2,7 div par map",
+   "cout": "environ 0,3 div par map",
+   "base": "82 maps, saison 0.5",
+   "vieux": true,
+   "src": [
+    "Guides Factory",
+    "https://guides-factory.com/guides/poe2-abyss-farming-guide",
+    "ConquestCapped",
+    "https://conquestcapped.com/guides/path-of-exile-2/abyss-farming/"
+   ],
+   "master": "Jado",
+   "mast": {
+    "pts": [
+     1
+    ],
+    "fin": [
+     4,
+     7,
+     11
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "ritual-king",
+   "m": "Ritual",
+   "nom": "Omens avec Head of the King",
+   "but": "Enchaîner 6 maps de Ritual et garder tout le Tribute pour acheter les Omens.",
+   "budget": "Moyen",
+   "tabs": [
+    {
+     "q": 1,
+     "t": "Ritual",
+     "nom": "Freedom of Faith",
+     "mods": [
+      "*Rerolls de Favours doublés"
+     ]
+    },
+    {
+     "q": 2,
+     "t": "Ritual",
+     "mods": [
+      "*Increased chance to be Omens, 60 %+",
+      "Rerolling Favours costs reduced Tribute, 28 %+",
+      "Increased Tribute",
+      "En préfixe : Pack Size, Rare Monsters, Monster Rarity"
+     ],
+     "re": "\"ritual t\" \"mens$\""
+    }
+   ],
+   "map": {
+    "mods": [
+     "*Pack Size 20 %+",
+     "Monster Rarity 15 à 20 %+",
+     "Tier 15 ou 16 corrompue"
+    ],
+    "re": "\"k size.+[2-9].%\" \"r rarity.+[2-9].%\""
+   },
+   "atlas": [
+    "*1 reroll de Favours en plus à chaque autel",
+    "10 % de Favours en plus à choisir",
+    "50 % des uniques sont d'un type précis, selon le Ritual"
+   ],
+   "jeu": "Pose le Head of the King et relance le chemin pour avoir moins de coût de reroll et plus de Tribute. À l'autel : diffère les Omens, relance, recommence.",
+   "loot": [
+    "Omen of Chance",
+    "Omen of Sinistral Annulment",
+    "Omen of Dextral Annulment",
+    "Omen of Whittling"
+   ],
+   "gain": "31 à 41 div/h",
+   "cout": "22 c par map",
+   "base": "10 maps",
+   "src": [
+    "Farm of Exile",
+    "https://farmofexile.com/poe2/article/ritual-omen-farming-with-head-of-the-king-chains",
+    "ConquestCapped",
+    "https://conquestcapped.com/guides/path-of-exile-2/ritual-farming/",
+    "Elyxir",
+    "https://www.elyxir.gg/guide/path-of-exile-2/path-of-exile-2-ritual-farming-guide-city-routes-tablets-and-omen-rewards",
+    "Path of Kalandra",
+    "https://www.pathofkalandra.com/poe2/strategy/ritual-omens-rite-of-the-nameless-city-chain-3b2ae5a9"
+   ],
+   "master": "Jado",
+   "mast": {
+    "pts": [
+     3,
+     7
+    ],
+    "fin": [
+     4,
+     11
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "ritual-villes",
+   "m": "Ritual",
+   "nom": "Ritual en ville",
+   "but": "La même chaîne sur des maps de ville, avec une tablette de plus et des boss dans les cercles.",
+   "budget": "Gros",
+   "tabs": [
+    {
+     "q": 1,
+     "t": "Ritual",
+     "nom": "Freedom of Faith",
+     "mods": [
+      "*Rerolls de Favours doublés"
+     ]
+    },
+    {
+     "q": 1,
+     "t": "Ritual",
+     "mods": [
+      "*Ritual Altars allow rerolling Favours additional times"
+     ],
+     "re": "\"ritual t\" \"allo\"",
+     "note": "La plus chère du lot : environ 7 à 10 div, bien plus avec 3 rerolls. Facultative au début."
+    },
+    {
+     "q": 2,
+     "t": "Ritual",
+     "mods": [
+      "*Increased chance to be Omens, 60 %+",
+      "Increased Tribute, environ 20 %",
+      "Ou Rerolling Favours costs reduced Tribute, 28 %+"
+     ],
+     "re": "\"ritual t\" \"mens$\""
+    }
+   ],
+   "map": {
+    "mods": [
+     "*Pack Size 20 %+",
+     "Monster Rarity 15 à 20 %",
+     "Tier 15 corrompue, 6 mods"
+    ],
+    "re": "\"k size.+[2-9].%\""
+   },
+   "atlas": [
+    "*8 % de chance d'un Queen's Ritual : 10 Omens de plus dans les Favours",
+    "20 % de chance en plus d'avoir ce Queen's Ritual, en choisissant un type de Ritual",
+    "Monstres ressuscités : 50 % de pénalité de Tribute en moins, mais ils tapent plus fort",
+    "Plus de Summoning Circles, de Rogue Exiles et de Strongboxes dans les villes"
+   ],
+   "jeu": "Tue le boss de la map dans le premier Ritual. Garde environ 2 000 de Tribute en réserve à l'autel.",
+   "loot": [
+    "Omen of Dextral Erasure",
+    "Omen of Whittling",
+    "Head of the King"
+   ],
+   "gain": "27 à 36,6 div/h",
+   "cout": "1 à 2 div par map",
+   "base": "6 maps",
+   "src": [
+    "Farm of Exile",
+    "https://farmofexile.com/poe2/article/ritual-farming-in-cities",
+    "ConquestCapped",
+    "https://conquestcapped.com/guides/path-of-exile-2/ritual-farming/",
+    "Elyxir",
+    "https://www.elyxir.gg/guide/path-of-exile-2/path-of-exile-2-ritual-farming-guide-city-routes-tablets-and-omen-rewards",
+    "Path of Kalandra",
+    "https://www.pathofkalandra.com/poe2/strategy/ritual-omens-rite-of-the-nameless-city-chain-3b2ae5a9"
+   ],
+   "master": "Jado",
+   "mast": {
+    "pts": [
+     7
+    ],
+    "fin": [
+     1,
+     4,
+     11
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "expedition-grande",
+   "m": "Expedition",
+   "nom": "Grandes Expeditions",
+   "but": "Ouvrir des Logbooks et enchaîner les Remnants sur des îles très chargées.",
+   "budget": "Gros",
+   "tabs": [
+    {
+     "q": 3,
+     "t": "Irradiated",
+     "mods": [
+      "*Increased Effectiveness",
+      "*Increased number of Rare Monsters",
+      "Rarity of Items",
+      "Sur une des trois : additional random Modifier"
+     ],
+     "re": "\"irrad\" \"ess$|f rare m\"",
+     "note": "Garde celle avec le Random Modifier pour les îles, prends des tablettes simples pour le trajet. Les tablettes Expedition ne servent à rien dans les Grandes Expeditions."
+    }
+   ],
+   "map": {
+    "mods": [
+     "*Monster Effectiveness, le plus haut possible",
+     "*Item Rarity",
+     "Tier 15, 8 mods",
+     "Évite Pack Size"
+    ],
+    "re": "\"r eff.+[2-9].%\" \"m rarity.+[2-9].%\""
+   },
+   "atlas": [
+    "*Les explosifs avancent dès que 50 % des monstres sont morts",
+    "1 explosif ou 1 Verisium Remnant de plus par Expedition",
+    "Les îles comptent comme biome herbe : 20 % d'Effectiveness en plus"
+   ],
+   "jeu": "Vérifie les emplacements de chaque Verisium Remnant. Le joueur relance ceux à trois emplacements avec du Liquid Verisium.",
+   "loot": [
+    "Perfect Flux",
+    "Divine Orb",
+    "Perfect Exalted Orb"
+   ],
+   "gain": "44,5 div/h",
+   "cout": "1,3 div par map",
+   "base": "67 maps",
+   "src": [
+    "Farm of Exile",
+    "https://farmofexile.com/poe2/article/juiced-grand-expedition-farm",
+    "ConquestCapped",
+    "https://conquestcapped.com/guides/path-of-exile-2/expedition-farming-atlas/",
+    "BuildExile, arbres de Fubgun",
+    "https://buildexile.ru/en/poe2/guides/atlas-trees-fubgun/"
+   ],
+   "master": "Doryani",
+   "mast": {
+    "pts": [
+     3,
+     4,
+     7
+    ],
+    "fin": [
+     11
+    ],
+    "note": "Si tu meurs trop, remplace le 1er point par celui juste à sa droite : une résurrection de plus."
+   }
+  },
+  {
+   "id": "expedition-coffres",
+   "m": "Expedition",
+   "nom": "Coffres d'Expedition",
+   "but": "La version pour débuter : ouvrir tous les coffres de monnaie, sans investir.",
+   "budget": "Petit",
+   "tabs": [
+    {
+     "q": 2,
+     "t": "Irradiated",
+     "mods": [
+      "*Increased Rarity of Items found",
+      "Facultatives : ça marche aussi sans tablette"
+     ],
+     "re": "\"irrad\" \"rarity of\"",
+     "note": "Pas de tablettes Expedition : elles n'agissent pas dans les Grandes Expeditions."
+    }
+   ],
+   "map": {
+    "mods": [
+     "*Tier 15, alch et on y va",
+     "Item Rarity si tu en as",
+     "Maps d'eau si possible"
+    ]
+   },
+   "atlas": [
+    "*25 % de chance en plus d'avoir une Expedition",
+    "*Les îles comptent comme biome eau : 20 % de monnaie en plus dans les coffres",
+    "50 % de Monster Rarity en plus par Remnant terminé"
+   ],
+   "jeu": "Fais sauter chaque coffre de monnaie et passe la plupart des Remnants.",
+   "loot": [
+    "Divine Orb",
+    "Expedition Logbook"
+   ],
+   "gain": "5 à 6 div/h",
+   "cout": "presque rien",
+   "base": "",
+   "src": [
+    "AOEAH",
+    "https://www.aoeah.com/news/4955--poe-2-10-atlas-tree--map-farming-strategies-conquerors-of-wraeclast",
+    "vTomes",
+    "https://vtomes.com/poe2/guides/1-0-farming-tier-list/",
+    "ConquestCapped",
+    "https://conquestcapped.com/guides/path-of-exile-2/expedition-farming-atlas/",
+    "Kami Labs",
+    "https://kami-labs.fr/en/path-of-exile-2/meilleurs-farms-de-poe2-tier-list-1-0/"
+   ],
+   "master": "Doryani",
+   "mast": {
+    "pts": [
+     1
+    ],
+    "fin": [
+     4,
+     7,
+     11
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "breach-sac",
+   "m": "Breach",
+   "nom": "Hive Colony, Breachlord Sac",
+   "but": "Aller droit à la Hive Colony de chaque Stronghold pour le Breachlord Sac.",
+   "budget": "Petit",
+   "tabs": [
+    {
+     "q": 1,
+     "t": "Breach",
+     "mods": [
+      "*Increased Quantity of Hiveblood 50 %+"
+     ],
+     "re": "\"breach t\" \"f hiveb\""
+    },
+    {
+     "q": 2,
+     "t": "Breach",
+     "mods": [
+      "*Increased Quantity of Wombgifts 50 %+",
+      "Sur les trois : Effectiveness et Rarity"
+     ],
+     "re": "\"breach t\" \"y of womb\""
+    }
+   ],
+   "map": {
+    "mods": [
+     "*Rarity + Monster Effectiveness : 40 % au total",
+     "Tier 15 corrompue"
+    ],
+    "re": "\"r eff.+[2-9].%\" \"rarity.+[2-9].%\""
+   },
+   "atlas": [
+    "*100 % de chance en plus de trouver des Lavish Wombgifts",
+    "Puis l'Effectiveness et la rarity des monstres de Breach"
+   ],
+   "jeu": "Révèle le Stronghold avec une Breachstone, ignore les Hive Fortresses, fais la Colony et repars. Dépense ton Hiveblood avant 100 000, c'est le maximum.",
+   "loot": [
+    "Breachlord Sac",
+    "Breachstone",
+    "Divine Orb"
+   ],
+   "gain": "26,4 div/h",
+   "cout": "3,6 c par map",
+   "base": "50 maps",
+   "src": [
+    "Farm of Exile",
+    "https://farmofexile.com/poe2/article/breach-hive-farm"
+   ],
+   "master": "Doryani",
+   "mast": {
+    "pts": [
+     7
+    ],
+    "fin": [
+     3,
+     4,
+     11
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "breach-rares",
+   "m": "Breach",
+   "nom": "Rares stabilisés",
+   "but": "Stabiliser chaque Unstable Breach pour faire apparaître des Rares en plus et ramasser leur loot.",
+   "budget": "Gros",
+   "tabs": [
+    {
+     "q": 1,
+     "t": "Breach",
+     "nom": "Wraeclast Besieged",
+     "mods": [
+      "*2 à 5 additional Rare Monsters when Stabilised",
+      "120 secondes de plus avant que les Unstable Breaches se referment"
+     ]
+    },
+    {
+     "q": 2,
+     "t": "Breach",
+     "mods": [
+      "*2 additional Rare Monsters when Stabilised",
+      "Monster Effectiveness, puis Item Rarity"
+     ],
+     "re": "\"breach t\" \"sed$\""
+    }
+   ],
+   "map": {
+    "mods": [
+     "*Item Rarity + Monster Effectiveness : 40 % au total",
+     "Tier 15 corrompue, 6 mods",
+     "Villes Faridun ou biome désert"
+    ],
+    "re": "\"r eff|m rarity\"",
+    "note": "La regex montre les waystones qui ont au moins un des deux."
+   },
+   "atlas": [
+    "*30 % d'Effectiveness en plus sur les Rares de Breach",
+    "*2 Rares de plus à chaque Breach stabilisée"
+   ],
+   "jeu": "Monte le brouillard Delirium à 200 % avec les Grand Mirrors, puis nettoie toute la map.",
+   "loot": [
+    "Divine Orb",
+    "Breachstone"
+   ],
+   "gain": "environ 25 div/h",
+   "cout": "",
+   "base": "10 maps de ville",
+   "src": [
+    "LePrestore",
+    "https://leprestore.com/guides/poe-2/poe-2-divine-orb-farming-1-0/",
+    "Kami Labs",
+    "https://kami-labs.fr/en/path-of-exile-2/meilleurs-farms-de-poe2-tier-list-1-0/",
+    "ConquestCapped",
+    "https://conquestcapped.com/guides/path-of-exile-2/farming-tier-list/"
+   ],
+   "master": "Jado",
+   "mast": {
+    "pts": [
+     7
+    ],
+    "fin": [
+     1,
+     4,
+     11
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "breach-hiveblood",
+   "m": "Breach",
+   "nom": "Hiveblood et Wombgifts",
+   "but": "Stabiliser un maximum de Breaches et tout transformer au Genesis Tree.",
+   "budget": "Petit",
+   "tabs": [
+    {
+     "q": 3,
+     "t": "Breach",
+     "mods": [
+      "*Increased Quantity of Hiveblood 30 à 60 %",
+      "Increased Quantity of Wombgifts 30 à 60 %, en deuxième"
+     ],
+     "re": "\"breach t\" \"f hiveb|y of womb\""
+    }
+   ],
+   "map": {
+    "mods": [
+     "*Tier 15 ou 16 : le niveau de la zone compte le plus",
+     "6 mods, pour ouvrir le troisième emplacement de tablette"
+    ],
+    "note": "Rarity, Pack Size et Effectiveness ajoutent du loot au sol, pas de Hiveblood."
+   },
+   "atlas": [
+    "*2 Rares de plus à chaque Breach stabilisée, et des Wombgifts parfois d'un niveau de plus",
+    "*100 % de chance en plus de trouver des Lavish Wombgifts",
+    "15 % de Pack Size en plus dans les Breaches",
+    "5 points de plus dans la branche Currency du Genesis Tree"
+   ],
+   "jeu": "Tue sans t'arrêter jusqu'à la stabilisation, puis reviens au centre pour les Rares.",
+   "loot": [
+    "Breachstone",
+    "Refined Necrotic Catalyst",
+    "Breachlord Sac"
+   ],
+   "gain": "2,6 div par map",
+   "cout": "environ 0,3 div par map",
+   "base": "50 maps, saison 0.5",
+   "vieux": true,
+   "src": [
+    "Guides Factory",
+    "https://guides-factory.com/guides/poe2-breach-farming-guide",
+    "ConquestCapped",
+    "https://conquestcapped.com/guides/path-of-exile-2/breach-farming/",
+    "RankedBoost",
+    "https://rankedboost.com/path-of-exile-2/farming/breach/"
+   ],
+   "master": "Jado",
+   "mast": {
+    "pts": [
+     7
+    ],
+    "fin": [
+     1,
+     4,
+     11
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "delirium-abyss",
+   "m": "Delirium",
+   "nom": "Brouillard + Abyss",
+   "but": "Accumuler les Splinters et les liquides pendant que les Abysses remplissent la map.",
+   "budget": "Petit",
+   "tabs": [
+    {
+     "q": 1,
+     "t": "Delirium",
+     "mods": [
+      "*Increased Stack size of Simulacrum Splinters",
+      "*Increased Fracturing Mirrors",
+      "En préfixe : Rare Monsters, Monster Rarity"
+     ],
+     "re": "\"delirium t\" \"tac|ring m\""
+    },
+    {
+     "q": 2,
+     "t": "Abyss",
+     "mods": [
+      "*Increased number of Rare Monsters",
+      "*Increased Monster Rarity",
+      "Increased chance to have Abyssal Modifiers"
+     ],
+     "re": "\"abyss t\" \"r rarity|f rare m\""
+    }
+   ],
+   "map": {
+    "mods": [
+     "*Monster Rarity 30 %+",
+     "*Pack Size 15 %+",
+     "Zone niveau 75 ou plus pour les Splinters"
+    ],
+    "re": "\"r rarity.+[3-9].%\" \"k size.+(1[5-9].|[2-9].%)\""
+   },
+   "atlas": [
+    "*Les Splinters tombent dans les maps de niveau 75 et plus",
+    "*50 % de Fracturing Mirrors en plus",
+    "Le brouillard disparaît 30 % moins vite",
+    "Les Unique Monsters ont 5 % de chance de lâcher un Potent Liquid dans le brouillard"
+   ],
+   "jeu": "Étends le brouillard vers des maps que tu aimes. Garde tes meilleures waystones pour quand il atteint 200 %.",
+   "loot": [
+    "Simulacrum",
+    "Concentrated Liquid Isolation",
+    "Potent Liquid Ferocity",
+    "Simulacrum Splinter"
+   ],
+   "gain": "environ 2,9 div par map",
+   "cout": "",
+   "base": "70 maps",
+   "src": [
+    "ConquestCapped",
+    "https://conquestcapped.com/guides/path-of-exile-2/delirium-farming/",
+    "Guides Factory",
+    "https://guides-factory.com/guides/poe2-delirium-farming-guide"
+   ],
+   "master": "Jado",
+   "mast": {
+    "pts": [
+     7
+    ],
+    "fin": [
+     1,
+     4,
+     11
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "delirium-boss",
+   "m": "Delirium",
+   "nom": "Rush des boss Delirium",
+   "but": "Courir au boss dans le brouillard et recommencer.",
+   "budget": "Moyen",
+   "tabs": [
+    {
+     "q": 3,
+     "t": "Delirium",
+     "mods": [
+      "*More likely to spawn Unique Bosses",
+      "Stack size of Simulacrum Splinters",
+      "Increased Fracturing Mirrors"
+     ],
+     "re": "\"delirium t\" \"que b\""
+    }
+   ],
+   "map": {
+    "mods": [
+     "*N'importe quelle map à 6 mods",
+     "Les mods ne comptent pas ici"
+    ]
+   },
+   "atlas": "",
+   "jeu": "Ne termine le brouillard qu'après avoir tué le boss.",
+   "loot": [
+    "Simulacrum",
+    "Concentrated Liquid Suffering",
+    "Simulacrum Splinter"
+   ],
+   "gain": "",
+   "cout": "",
+   "base": "",
+   "src": [
+    "BuildExile, arbres de Fubgun",
+    "https://buildexile.ru/en/poe2/guides/atlas-trees-fubgun/"
+   ],
+   "master": "Jado",
+   "mast": {
+    "pts": [
+     7
+    ],
+    "fin": [
+     1,
+     4,
+     11
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "temple-crystal",
+   "m": "Temple",
+   "nom": "Crystals et Atziri",
+   "but": "Accumuler les Crystals des Vaal Beacons, puis enchaîner les temples jusqu'à Atziri.",
+   "budget": "Petit",
+   "tabs": [
+    {
+     "q": 3,
+     "t": "Temple",
+     "mods": [
+      "*Chance to gain an additional Crystal from Vaal Beacons"
+     ],
+     "re": "\"temple t\" \"o ga\"",
+     "note": "Des tablettes pas chères suffisent."
+    }
+   ],
+   "map": {
+    "mods": [
+     "*Tier 15 corrompue",
+     "Pack Size et Rarity, autant que ton perso supporte"
+    ]
+   },
+   "atlas": "Finis d'abord l'Atlas principal, puis l'arbre du Temple (quête des Vaal Ruins).",
+   "jeu": "Compte 4 à 6 Crystals par map. Il en faut 6 pour l'Architect, 12 pour aller jusqu'à Atziri. Garde un chemin droit et mets les salles de côté.",
+   "loot": [
+    "Atziri's Communion",
+    "Vaal Catalysing Infuser",
+    "Architect's Orb",
+    "Crystallised Corruption"
+   ],
+   "gain": "environ 30 div/h",
+   "cout": "",
+   "base": "",
+   "src": [
+    "Guides Factory",
+    "https://guides-factory.com/guides/poe2-temple-guide",
+    "ConquestCapped",
+    "https://conquestcapped.com/guides/path-of-exile-2/temple-farming/",
+    "AOEAH",
+    "https://www.aoeah.com/news/4987--poe-2-10-vaal-temple-cheat-sheet-best-layout--farm-guide"
+   ],
+   "master": "Jado",
+   "mast": {
+    "pts": [
+     7
+    ],
+    "fin": [
+     1,
+     4,
+     11
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "boss-rush",
+   "m": "Boss",
+   "nom": "Boss rush et châteaux",
+   "but": "Traverser l'Atlas et ne s'arrêter que pour les Citadelles, châteaux et Strongholds.",
+   "budget": "Petit",
+   "tabs": [
+    {
+     "q": 3,
+     "t": "Irradiated",
+     "mods": [
+      "*Increased Quantity of Waystones found"
+     ],
+     "re": "\"irrad\" \"nes f\"",
+     "note": "Pour les maps normales. Elles n'augmentent pas les fragments."
+    },
+    {
+     "opt": 1,
+     "q": 1,
+     "t": "Irradiated",
+     "nom": "Mastered Domain",
+     "mods": [
+      "*Version « Map also counts as a Forest Map » uniquement",
+      "Avec l'Atlas qui donne 60 % de Lineage Gems en plus en forêt"
+     ],
+     "note": "Le biome change d'une tablette à l'autre : lis la ligne avant d'acheter."
+    },
+    {
+     "opt": 1,
+     "q": 1,
+     "t": "Irradiated",
+     "nom": "Visions of Paradise",
+     "mods": [
+      "*La map devient Irradiated au lieu d'être terminée : tu la fais deux fois"
+     ],
+     "note": "Au premier passage seulement. Au deuxième, elle ne sert plus à rien."
+    }
+   ],
+   "map": {
+    "mods": [
+     "*Waystone Drop Chance, la plus haute possible : elle augmente les fragments des Citadelles",
+     "Peu d'autres mods, pour aller vite"
+    ],
+    "re": "\"p chance.+(1[3-9]|[2-9].).%\"",
+    "note": ""
+   },
+   "atlas": [
+    "*Les Powerful Map Bosses peuvent lâcher des Overseer Tablets",
+    "3 % d'effet en plus sur la waystone par tablette posée",
+    "5 % d'effet en plus sur les tablettes par tablette posée"
+   ],
+   "jeu": "Avance dans une seule direction et prends toutes les tours. Garde une Breachstone et une Audience with the King sur toi pour faire apparaître les Strongholds et le Crux.",
+   "loot": [
+    "Breachlord Sac",
+    "Sevira's Third Signet",
+    "Ancient Crisis Fragment",
+    "Head of the King"
+   ],
+   "gain": "",
+   "cout": "",
+   "base": "",
+   "src": [
+    "ConquestCapped",
+    "https://conquestcapped.com/guides/path-of-exile-2/boss-rush-farming/",
+    "vTomes",
+    "https://vtomes.com/poe2/guides/1-0-farming-tier-list/",
+    "Guides Factory",
+    "https://guides-factory.com/guides/poe2-abyss-farming-guide",
+    "Exile Codex",
+    "https://exile.codex-wiki.com/learn/rakiata-flow-two-run-jade-isles/"
+   ],
+   "master": "Doryani",
+   "mast": {
+    "pts": [
+     9,
+     12
+    ],
+    "fin": [
+     1,
+     4
+    ],
+    "note": "Avec le dernier point, tu ne peux plus ressusciter contre les Pinnacle Bosses."
+   },
+   "optnote": "Pour les maps de boss qui donnent une Lineage Gem, comme Jade Isles (Rakiata's Flow). Prends alors Jado avec le point « 35 % de Lineage Gems en plus » (4e rangée, au milieu). Tu fais la map deux fois, mais si tu meurs tu la perds."
+  },
+  {
+   "id": "essence-atlas",
+   "m": "Essence",
+   "nom": "Essences en montant l'Atlas",
+   "but": "Le farm à faire pendant que tu débloques ton Atlas, sans rien investir.",
+   "budget": "Petit",
+   "tabs": [
+    {
+     "q": 1,
+     "t": "Irradiated",
+     "nom": "N'importe quel type",
+     "mods": [
+      "*Map contains an additional Essence"
+     ],
+     "re": "\"l essence$\""
+    },
+    {
+     "q": 1,
+     "t": "Overseer",
+     "nom": "Overseer Tablet",
+     "mods": [
+      "Sert à avoir un boss puissant sur la map"
+     ]
+    }
+   ],
+   "map": {
+    "mods": [
+     "*3 mods : transmutation, augmentation, regal",
+     "Tous les tiers, de 1 à 15"
+    ]
+   },
+   "atlas": [
+    "*300 % de chance en plus d'avoir des Essences, et 15 % d'en avoir une de plus par monstre",
+    "*Une Essence de plus dans les maps avec un Powerful Map Boss",
+    "Au choix : 150 % de chance en plus d'avoir Essence of Battle ou Greater Essence of Ruin"
+   ],
+   "jeu": "Vaal Orb sur les essences qui ne valent rien, Exalted Orb sur les autres pour en gagner une.",
+   "loot": [
+    "Perfect Essence of Battle",
+    "Divine Orb"
+   ],
+   "gain": "9 div/h",
+   "cout": "1 c par map",
+   "base": "30 à 40 maps",
+   "src": [
+    "Farm of Exile",
+    "https://farmofexile.com/poe2/article/essence-farming-while-progressing-the-atlas",
+    "Kami Labs",
+    "https://kami-labs.fr/en/path-of-exile-2/meilleurs-farms-de-poe2-tier-list-1-0/"
+   ],
+   "master": "Doryani",
+   "mast": {
+    "pts": [
+     2
+    ],
+    "fin": [
+     4,
+     7,
+     11
+    ],
+    "note": ""
+   }
+  }
+ ],
+ "src_master": 1,
+ "points": {
+  "Jado": {
+   "1": "Deux fois plus de coffres rares, et de strongboxes uniques",
+   "3": "Une waystone corrompue ouvre la map avec 1 mod de plus, et une autre map au hasard",
+   "4": "5 % de chance de révéler une Anomaly Map en finissant une map",
+   "7": "De 0 à 40 % d'effet en plus sur les mods des tablettes, au hasard à chaque map",
+   "11": "35 % de chance en plus de trouver des Lineage Gems",
+   "12": "Les Powerful Map Bosses ont 5 % de chance d'ajouter un Ancient Modifier à une map proche"
+  },
+  "Doryani": {
+   "1": "Une résurrection de plus par map",
+   "2": "13 % de chance de corrompre une Essence une fois de plus",
+   "3": "Par mod de la map : 2 % d'Effectiveness, 1 % de rarity et 3 % de chance de mods sur les Rares",
+   "4": "25 % d'effet en plus sur les préfixes ou les suffixes de la waystone",
+   "7": "15 % de chance que la map soit Cleansed ou Corrupted",
+   "9": "10 % de chance d'ouvrir les maps proches en finissant une map",
+   "11": "20 % des boss de map gardent un Precursor Terraformer, qui change les biomes autour",
+   "12": "Les Powerful Map Bosses ont 5 % de chance de révéler une Citadelle"
+  },
+  "Hilda": {
+   "1": "15 % de Rares en plus, avec plus de mods",
+   "4": "20 % des Rogue Exiles s'enfuient dans la map d'à côté et s'équipent mieux",
+   "8": "8 % d'effet en plus sur les tablettes par type de tablette différent, 24 % au plus",
+   "10": "1 Rare par map a 25 % de chance de devenir un boss de map"
+  }
+ }
+}

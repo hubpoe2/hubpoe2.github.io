@@ -1,0 +1,112 @@
+{
+ "liens": [
+  {
+   "groupe": "Prix et trade",
+   "nom": "Trade officiel",
+   "sous": "Acheter et vendre",
+   "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast",
+   "ico": "Divine Orb"
+  },
+  {
+   "groupe": "Prix et trade",
+   "nom": "poe.ninja",
+   "sous": "Prix du marché",
+   "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency",
+   "ico": "Chaos Orb"
+  },
+  {
+   "groupe": "Extensions de trade",
+   "nom": "PoE Trade Extension",
+   "sous": "Favoris, alertes, prix",
+   "url": "https://chromewebstore.google.com/detail/poe-trade-extension/bikeebdigkompjnpcljicocidefgbhgl",
+   "ico": "Orb of Augmentation"
+  },
+  {
+   "groupe": "Extensions de trade",
+   "nom": "Fuzzy Search",
+   "sous": "Recherche sans le ~",
+   "url": "https://chromewebstore.google.com/detail/path-of-exile-1-and-2-tra/mkbkmkampdnnbehdldipgjhbablkmfba",
+   "ico": "Scroll of Wisdom"
+  },
+  {
+   "groupe": "Logiciels",
+   "nom": "Exiled Exchange 2",
+   "sous": "Price check en jeu",
+   "url": "https://github.com/Kvan7/Exiled-Exchange-2/releases",
+   "ico": "Exalted Orb"
+  },
+  {
+   "groupe": "Logiciels",
+   "nom": "Path of Building",
+   "sous": "Calculer son build",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases",
+   "ico": "Perfect Jeweller's Orb"
+  },
+  {
+   "groupe": "Builds",
+   "nom": "poe.ninja Builds",
+   "sous": "Ce que jouent les autres",
+   "url": "https://poe.ninja/poe2/builds",
+   "ico": "Uul-Netol's Embrace"
+  },
+  {
+   "groupe": "Builds",
+   "nom": "Maxroll",
+   "sous": "Guides et builds",
+   "url": "https://maxroll.gg/poe2",
+   "ico": "Expedition Logbook"
+  },
+  {
+   "groupe": "Châteaux",
+   "nom": "Exile Build",
+   "sous": "Guerre des factions",
+   "url": "https://exilebuild.com/faction-war",
+   "ico": "Sevira's Third Signet"
+  },
+  {
+   "groupe": "Loot et craft",
+   "nom": "FilterBlade",
+   "sous": "Filtre de loot",
+   "url": "https://www.filterblade.xyz/?game=Poe2",
+   "ico": "Orb of Alchemy"
+  },
+  {
+   "groupe": "Loot et craft",
+   "nom": "PoE2DB",
+   "sous": "Tous les objets et mods",
+   "url": "https://poe2db.tw/us/",
+   "ico": "Omen of Light"
+  },
+  {
+   "groupe": "Loot et craft",
+   "nom": "Craft of Exile",
+   "sous": "Simuler un craft",
+   "url": "https://www.craftofexile.com/?game=poe2",
+   "ico": "Fracturing Orb"
+  },
+  {
+   "groupe": "Loot et craft",
+   "nom": "poe2.re",
+   "sous": "Créer une regex",
+   "url": "https://poe2.re",
+   "ico": "Orb of Annulment"
+  }
+ ],
+ "categories": [],
+ "prix": [
+  "Mirror of Kalandra",
+  "Hinekora's Lock",
+  "Omen of Light",
+  "Omen of Whittling",
+  "Omen of Sinistral Annulment",
+  "Omen of Dextral Annulment",
+  "Omen of Sinistral Erasure",
+  "Omen of Dextral Erasure",
+  "Perfect Chaos Orb",
+  "Perfect Exalted Orb",
+  "Fracturing Orb",
+  "Orb of Annulment",
+  "Ancient Jawbone",
+  "Perfect Jeweller's Orb"
+ ]
+}
