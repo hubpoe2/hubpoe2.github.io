@@ -1,0 +1,21 @@
+{"adresse":"https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/",
+"mods":{"gold":1276056105,"way":2777224821,"eff":2065500219,"rm":3793155082,"mr":4142653832,"iir":2306002879,"pk":2017682521,"rand":588512487,"exile":3550168289,"ess":395808938,"ess2":2162684861,"depths":2722831300,"mods":2789248444,"pit":664606484,"addr":243380454,"four":2890355696,"aby":1070816711,"twice":4256531808,"omen":4219853180,"rer":2282052746,"trib":159726667,"more":120737942,"hive":2778285247,"womb":472809816,"stab":3762913035,"spl":3836551197,"mir":551040294,"shard":900933517,"boss":3962960008,"cry":1940774881,"forest":864099561},
+"strats":{
+"tablettes":{"tab":[[["Chercher ces tablettes",[[2,"way>35 eff>12"],[1,"rm mr iir"]]]]],"way":{"map_tier":15,"map_bonus":100,"map_magic_monsters":29,"affixes":6,"corrompue":1}},
+"abyss-depths":{"tab":[[["Chercher ces tablettes",[[1,"depths"],[1,"mr rm"],[1,"eff addr mods iir pk"]]]]],"way":{"map_tier":15,"map_rare_monsters":30,"map_magic_monsters":10,"affixes":6,"corrompue":1}},
+"abyss-rares":{"tab":[[["Chercher ces tablettes",[[2,"mods pit addr"],[1,"rm mr eff"]]]]],"way":{"map_tier":15,"map_rare_monsters":30,"affixes":6}},
+"abyss-exiles":{"tab":[[["Chercher cette tablette",""]],[["Chercher ces tablettes, tous types",[[1,"exile"],[1,"mr rm eff rand"]],""]]],"way":{"map_tier":15,"map_rare_monsters":30,"affixes":8}},
+"abyss-coffres":{"tab":[[["Chercher ces tablettes",[[1,"twice"],[1,"four aby iir"]]]]],"way":{"map_tier":15,"map_iir":40,"affixes":6,"corrompue":1}},
+"ritual-king":{"tab":[[["Chercher cette tablette",""]],[["Chercher ces tablettes",[[1,"omen>60"],[1,"rer<-28 trib pk rm mr"]]]]],"way":{"map_tier":15,"map_packsize":20,"map_rare_monsters":15,"affixes":6,"corrompue":1}},
+"ritual-villes":{"tab":[[["Chercher cette tablette",""]],[["Chercher cette tablette",[[1,"more"],[1,"omen trib rer"]]]],[["Chercher ces tablettes",[[1,"omen>60"],[1,"trib rer<-28"]]]]],"way":{"map_tier":15,"map_packsize":20,"map_rare_monsters":15,"affixes":6,"corrompue":1}},
+"expedition-grande":{"tab":[[["Pour le trajet",[[2,"eff rm"]]],["Pour les îles, avec Random Modifier",[[2,"eff rm"],[1,"rand"]]]]],"way":{"map_tier":15,"map_magic_monsters":20,"map_iir":20,"affixes":8}},
+"expedition-coffres":{"tab":[[["Chercher ces tablettes",[[1,"iir"],[1,"eff rm mr"]]]]]},
+"breach-sac":{"tab":[[["Chercher cette tablette",[[1,"hive>50"],[1,"eff iir womb"]]]],[["Chercher ces tablettes",[[1,"womb>50"],[1,"eff iir hive"]]]]],"way":{"map_tier":15,"map_iir":20,"map_magic_monsters":20,"affixes":6,"corrompue":1}},
+"breach-rares":{"tab":[[["Chercher cette tablette",""]],[["Chercher ces tablettes",[[1,"stab>2"],[1,"eff iir rm"]]]]],"way":{"map_tier":15,"map_iir":20,"map_magic_monsters":20,"affixes":6,"corrompue":1}},
+"breach-hiveblood":{"tab":[[["Chercher ces tablettes",[[1,"hive"],[1,"womb eff iir rm"]]]]],"way":{"map_tier":15,"affixes":6}},
+"delirium-abyss":{"tab":[[["Chercher cette tablette",[[2,"spl mir"],[1,"rm mr"]]]],[["Chercher ces tablettes",[[2,"rm mr"],[1,"mods addr pit"]]]]],"way":{"map_tier":15,"map_rare_monsters":30,"map_packsize":15,"affixes":6}},
+"delirium-boss":{"tab":[[["Chercher ces tablettes",[[1,"boss"],[1,"spl mir shard"]]]]],"way":{"map_tier":15,"affixes":6}},
+"temple-crystal":{"tab":[[["Chercher ces tablettes",[[1,"cry"],[1,"rm mr eff iir pk"]]],["Gros roll, 8 % et plus",[[1,"cry>8"],[1,"rm mr eff iir pk"]]]]],"way":{"map_tier":15,"map_packsize":10,"map_iir":20,"affixes":6,"corrompue":1}},
+"boss-rush":{"tab":[[["Chercher ces tablettes",[[1,"way"]]]],[["Chercher la version Forest Map","forest"]],[["Chercher cette tablette",""]]],"way":{"map_tier":15,"map_bonus":130}},
+"essence-atlas":{"tab":[[["Chercher ces tablettes, tous types",[[1,"ess ess2"]],""]],[["Chercher cette tablette",[]]]]}
+}}

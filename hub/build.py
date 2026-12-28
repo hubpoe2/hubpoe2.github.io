@@ -34,6 +34,7 @@ for f in glob.glob(D+'/*.json'):
         n=l.get('name') or m.get(l['id'],{}).get('name')
         if n and (n not in P or l['primaryValue']<P[n][0]): P[n]=(l['primaryValue'],l.get('icon') or m[l['id']]['image'])
 P['Divine Orb']=(1,P['Divine Orb'][1]);farm=json.load(open(S+'/farm.json'));os.makedirs(O+'/img',exist_ok=True)
+sys.path.insert(0,S);import trade;trade.ajoute(farm,json.load(open(S+'/trade.json')))   # liens vers le site de trade
 def nomf(n): return 'i-'+re.sub('[^a-z0-9]+','-',plie(n)).strip('-')+'.webp'
 def image(b,n):
     m=Image.open(io.BytesIO(b)).convert('RGBA');bb=m.getbbox();m=m.crop(bb) if bb else m;m.thumbnail((96,96));m.save(O+'/img/'+n,quality=85)
