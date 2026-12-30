@@ -123,10 +123,10 @@ dialog #coul input{appearance:none;width:44px;height:44px;border-radius:50%;padd
 @media(max-width:1100px){.ft{flex-wrap:wrap}}
 @media(max-width:760px){.fg{grid-template-columns:minmax(0,1fr)}.fway{border-left:0;border-top:1px solid color-mix(in srgb,var(--c) 35%,var(--mix))}#strats article{scroll-margin-top:-140px}#recap a{grid-template-columns:92px minmax(0,1fr) auto;gap:8px;padding-right:10px}#recap .rb{display:none}#recap .rg{font-size:15px}.ft dl{width:100%}.ft>img{width:56px;height:56px}.ft h2{font-size:22px}}
 #tlien{display:inline-flex;align-items:center;text-decoration:none}
-#tnav{position:sticky;top:0;z-index:2;display:flex;gap:8px;overflow-x:auto;background:#1e2235;padding-block:8px 10px;scrollbar-width:none}
-#tnav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;background:var(--c);color:#fff;font-weight:700;text-decoration:none}
-#tcorps{display:grid;gap:34px;padding-block:22px 48px}
-#tcorps>section{scroll-margin-top:-96px;display:grid;gap:14px}#tcorps h2{margin:0;font-size:28px;line-height:1.1;font-weight:800}
+.tnav{position:sticky;top:0;z-index:2;display:flex;gap:8px;overflow-x:auto;background:#1e2235;padding-block:8px 10px;scrollbar-width:none}
+.tnav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;background:var(--c);color:#fff;font-weight:700;text-decoration:none}
+.tcorps{display:grid;gap:34px;padding-block:22px 48px}
+.tcorps>section{scroll-margin-top:-96px;display:grid;gap:14px}.tcorps h2{margin:0;font-size:28px;line-height:1.1;font-weight:800}
 .tu{background:color-mix(in srgb,var(--c) 13%,var(--mix));border-radius:10px;overflow:hidden}
 .tu h3{margin:0;padding:10px 16px;background:var(--c);color:#fff;font-size:21px;line-height:1.2}
 .tu>p{margin:0;padding:12px 16px 0;max-width:80ch}
@@ -143,7 +143,24 @@ dialog #coul input{appearance:none;width:44px;height:44px;border-radius:50%;padd
 .demo article span{display:block}.demo article .ko{color:var(--soft);text-decoration:line-through}.demo article strong{display:block;margin-top:6px;color:var(--up)}.demo article.non strong{color:var(--down)}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.quat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .trio .tu ol{margin:0;padding:12px 16px 16px 36px;display:grid;gap:8px}.quat .tu ul{margin:0;padding:12px 16px 14px 34px}.quat .tu p{padding:12px 16px 14px}
-@media(max-width:1000px){.tuc,.trio{grid-template-columns:minmax(0,1fr)}}@media(max-width:700px){#tcorps>section{scroll-margin-top:-150px}.quat{grid-template-columns:minmax(0,1fr)}.demo div{grid-template-columns:repeat(2,minmax(0,1fr))}.tuc{padding-inline:10px}.tui .num{width:20px;height:20px;font-size:13px}}
+@media(max-width:1000px){.tuc,.trio{grid-template-columns:minmax(0,1fr)}}@media(max-width:700px){.tcorps>section{scroll-margin-top:-150px}.quat{grid-template-columns:minmax(0,1fr)}.demo div{grid-template-columns:repeat(2,minmax(0,1fr))}.tuc{padding-inline:10px}.tui .num{width:20px;height:20px;font-size:13px}}
+/* tuto craft */
+.quand{margin:0;padding:12px 16px 0;max-width:80ch}
+.pas{list-style:none;margin:0;padding:14px 16px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px 14px}
+.pas>li{display:flex;flex-direction:column;gap:10px;min-width:0}.pas .hd{display:flex;gap:10px;align-items:flex-start}.pas p{margin:0;line-height:1.3}
+.cu{display:flex;align-items:center;gap:8px;line-height:1.15;font-weight:700}.cu i{flex:none;width:40px;height:40px;background-image:url(img/tout.webp);background-size:960px auto}.cu small{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+.cus{display:grid;gap:4px;min-width:0}
+.it{margin-top:auto;border:1px solid var(--ic);background:#080706;font-size:16px;line-height:1.25}.it b{display:block;padding:5px 10px;text-align:center;color:var(--ic);background:color-mix(in srgb,var(--ic) 16%,#080706)}
+.it.n{--ic:#c8c8c8}.it.m{--ic:#8f93ff}.it.r{--ic:#f1e36b}
+.it ul{list-style:none;margin:0;padding:6px 8px 8px;display:grid;gap:4px}.it li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:7px;align-items:center;padding:2px 5px;color:#aab0ff;border-left:3px solid transparent}
+.it li>span:first-child{font-weight:800;font-size:14px;text-align:center;color:#0d0b09;border-radius:3px}.it li>.P{background:#d99a7a}.it li>.S{background:#8ab6d9}
+.it .new{border-left-color:#93d17f;background:#93d17f1f}.it .bad{color:#a79c8d}.it .bad span:last-child{text-decoration:line-through}.it .frac{color:#e2bd70;border-left-color:#e2bd70;background:#e2bd7020}.it .des{color:#a6dd6f;border-left-color:#a6dd6f}.it .ess{color:#f3b7e6;border-left-color:#f3b7e6}.it .vide{color:#a79c8d;font-style:italic}
+.it .rien{color:#a79c8d;text-align:center;padding:8px}
+.cout{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 16px 0;padding:10px 14px;background:#0a0807b8;box-shadow:inset 0 0 0 1px #c79f5247}.cout b{color:#ffe6ae}
+.nt{margin:0;padding:0 16px 16px;max-width:85ch}.leg2{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0}.leg2 span{padding-left:8px;border-left:4px solid var(--l)}
+.regl{margin:0;padding:14px 16px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 26px}.regl dt{font-weight:800;color:#ffe6ae;font-size:18px}.regl dd{margin:2px 0 0;line-height:1.35}
+.tcw{padding:14px 16px 14px}.tcw table{width:100%;border-collapse:collapse}.tcw th{text-align:left;color:var(--soft);padding:4px 10px 8px}.tcw td{padding:8px 10px;border-top:1px solid #3f3220;vertical-align:middle}.tcw td small{color:var(--soft)}
+@media(max-width:760px){.tcw thead{display:none}.tcw :is(table,tbody){display:block}.tcw tr{display:grid;gap:8px;padding:12px 0;border-top:1px solid #3f3220}.tcw td{border:0;padding:0}.tcw td[data-l]:not(:empty)::before{content:attr(data-l);display:block;color:var(--soft);font-size:15px}}
 @media(max-width:900px){
  #cote{transform:translateX(-100%);visibility:hidden;width:min(290px,86vw);transition:transform .18s}
  .ouvert #cote{transform:none;visibility:visible}.ouvert #voile{display:block;position:fixed;inset:0;z-index:4;background:#0b0d18a6}
@@ -192,7 +209,9 @@ dialog #coul input{appearance:none;width:44px;height:44px;border-radius:50%;padd
 <nav id="abarre" aria-label="Chapitres de l'aide-mémoire"><div><div id="avue" role="group" aria-label="Quoi afficher"></div><input id="aq" type="search" placeholder="Chercher : heavy belt, annulment" aria-label="Chercher dans l'aide-mémoire"></div></nav>
 <main><div id="acorps"></div><p class="leg" id="aleg"></p></main></div>
 <div class="vue" id="v-tuto" hidden><header><h1>Bien utiliser le site de trade</h1><p>Du premier objet acheté jusqu'au Count. Chaque numéro sur l'image est expliqué à côté.</p><p><a class="btn or" id="tlien" target="_blank" rel="noopener">Ouvrir le site de trade</a></p></header>
-<nav id="tnav" aria-label="Chapitres du tuto"></nav><main id="tcorps"></main></div>
+<nav id="tnav" class="tnav" aria-label="Chapitres du tuto"></nav><main id="tcorps" class="tcorps"></main></div>
+<div class="vue" id="v-craft" hidden><header><h1>Crafter un objet, pas à pas</h1><p>Du premier Orb of Transmutation jusqu'à la desecration. Chaque étape montre l'orb à utiliser et ce que devient l'objet.</p></header>
+<nav id="cnav" class="tnav" aria-label="Chapitres du tuto craft"></nav><main id="ccorps" class="tcorps"></main></div>
 <div class="vue" id="v-cat" hidden><header><h1 id="ctitre"></h1><p id="cintro"></p></header><main class="cat"><div id="infos" style="display:grid;gap:14px"></div><div class="acts" id="cacts" hidden><button class="btn or" id="plusinfo" type="button">+ Info</button><button class="btn pale" id="modcat" type="button">Modifier la catégorie</button><button class="btn pale" id="supcat" type="button">Supprimer la catégorie</button></div></main></div>
 </div>
 <dialog id="dlg" aria-labelledby="dt"><form id="form" novalidate><h2 id="dt"></h2><div id="champs"></div><p id="err" role="alert" hidden></p><div class="acts"><button class="btn or" type="submit" id="ok">Enregistrer</button><button class="btn pale" type="button" id="non">Annuler</button></div></form></dialog>
@@ -207,7 +226,7 @@ const toutes=()=>[...H.contenu.categories.map(c=>({...c,fixe:true})),...cats];
 const COUL=['#0E6E5C','#1F5FBF','#7B3FB0','#AD1457','#B3261E','#B4541A','#8A6000','#5C6470'];
 /* menu */
 const menu=()=>{
-  $('#pages').innerHTML=[['accueil','Accueil'],['regex','Regex'],['boss','Boss'],['farm','Farm'],['memo','Craft'],['aide','Aide-mémoire'],['tuto','Tuto trade'],...toutes().map(c=>['cat-'+c.id,c.nom,c.couleur])].map(([k,n,c])=>`<a href="#${esc(k)}"${k===cur?' aria-current="page"':''}>${H.nav[k]?`<img src="${H.nav[k]}" alt="">`:`<span class="puce" style="background:${COUL.includes(c)?c:COUL[0]}"></span>`}${esc(n)}</a>`).join('');
+  $('#pages').innerHTML=[['accueil','Accueil'],['regex','Regex'],['boss','Boss'],['farm','Farm'],['memo','Craft'],['aide','Aide-mémoire'],['tuto','Tuto trade'],['craft','Tuto craft'],...toutes().map(c=>['cat-'+c.id,c.nom,c.couleur])].map(([k,n,c])=>`<a href="#${esc(k)}"${k===cur?' aria-current="page"':''}>${H.nav[k]?`<img src="${H.nav[k]}" alt="">`:`<span class="puce" style="background:${COUL.includes(c)?c:COUL[0]}"></span>`}${esc(n)}</a>`).join('');
   const L=[...H.contenu.liens,...liens.map(({ico,...l})=>l)],bas=['Extensions de trade','Logiciels'],g=[...new Set(L.map(l=>l.groupe||'Autres'))].sort((a,b)=>bas.indexOf(a)-bas.indexOf(b));
   $('#liens').innerHTML=g.map(x=>`<h2>${esc(x)}</h2>`+L.filter(l=>(l.groupe||'Autres')===x&&sur(l.url)).map(l=>`<div class="lig"><a href="${esc(l.url)}" target="_blank" rel="noopener">${l.ico?`<img src="${esc(l.ico)}" alt="">`:`<span class="lettre">${esc((l.nom||'?')[0].toUpperCase())}</span>`}<span><b>${esc(l.nom)}</b>${l.sous?`<small>${esc(l.sous)}</small>`:''}</span></a>${l.id&&peut?`<button class="x" type="button" data-suplien="${esc(l.id)}" aria-label="Supprimer le lien ${esc(l.nom)}">×</button>`:''}</div>`).join('')).join('');
 };
@@ -221,9 +240,9 @@ const cat=()=>{
 };
 const route=()=>{
   let h=location.hash.slice(1);
-  let v=h==='regex'||h==='joyaux'||h==='tablettes'||h.startsWith('s-')?'regex':h==='boss'||h==='partout'||h.startsWith('boss-')?'boss':h==='farm'||h.startsWith('farm-')?'farm':h==='memo'||h.startsWith('memo-')?'memo':h==='aide'||h.startsWith('aide-')?'aide':h==='tuto'||h.startsWith('tuto-')?'tuto':h.startsWith('cat-')&&toutes().some(c=>'cat-'+c.id===h)?'cat':'accueil';
+  let v=h==='regex'||h==='joyaux'||h==='tablettes'||h.startsWith('s-')?'regex':h==='boss'||h==='partout'||h.startsWith('boss-')?'boss':h==='farm'||h.startsWith('farm-')?'farm':h==='memo'||h.startsWith('memo-')?'memo':h==='aide'||h.startsWith('aide-')?'aide':h==='tuto'||h.startsWith('tuto-')?'tuto':h==='craft'||h.startsWith('craft-')?'craft':h.startsWith('cat-')&&toutes().some(c=>'cat-'+c.id===h)?'cat':'accueil';
   const n=v==='cat'?h:v,chg=n!==cur;cur=n;
-  for(const x of ['accueil','regex','boss','farm','memo','aide','tuto','cat'])$('#v-'+x).hidden=x!==v;
+  for(const x of ['accueil','regex','boss','farm','memo','aide','tuto','craft','cat'])$('#v-'+x).hidden=x!==v;
   document.body.classList.remove('ouvert');$('#menu').setAttribute('aria-expanded',false);
   menu();if(v==='cat')cat();if(v==='memo')memo(h.slice(5));if(v==='aide')aide(h.slice(5));if(v==='farm'){if(h!=='farm'&&!document.getElementById(h))fm='';farm()}
   const t=h!==v&&v!=='cat'&&document.getElementById(h);
@@ -262,6 +281,22 @@ $('#majb').addEventListener('click',async()=>{const b=$('#majb');b.disabled=true
   catch(e){const c=e?.code,M={approval_required:"Pas lancé : il faut accepter la demande d'autorisation de Claude.",consent_required:"Pas lancé : il faut accepter la demande d'autorisation de Claude.",not_granted:"Pas lancé : il faut accepter la demande d'autorisation de Claude.",server_not_connected:"Pas lancé : Claude Code Remote n'est pas disponible sur ton compte ici. Demande la mise à jour dans le fil.",rate_limited:'Trop de demandes, réessaie dans quelques minutes.'};
     majetat(M[c]||`Pas de réponse sûre de Claude (${c||'erreur'}). Attends 5 minutes avant de réessayer.`)}});
 setInterval(()=>{if(majd())majetat()},3e4);
+/* tuto craft : tutocraft.json, prix et icônes tirés de H.prix */
+{const U=H.craft,pr=n=>{const x=PM[n];if(!x)return'';const c=x.v*H.taux.chaos;return c<1?nb(Math.max(.01,c),2)+' c':prix(x.v)};
+const ico=n=>{const x=PM[n];return x&&x.i>=0?`<i style="background-position:${-(x.i%24)*40}px ${-Math.floor(x.i/24)*40}px"></i>`:''};
+const cu=(n,sans)=>`<span class="cu">${ico(n)}<span>${esc(n)}${sans?'':`<small>${pr(n)}</small>`}</span></span>`;
+const objet=([r,b,m])=>`<div class="it ${r}"><b>${esc(b)}, ${({n:'Normal',m:'Magic',r:'Rare'})[r]}</b>${m.length?`<ul>${m.map(([c,t,f])=>`<li class="${f}"><span class="${c}" title="${c==='P'?'Préfixe':'Suffixe'}">${c}</span><span>${esc(t)}</span></li>`).join('')}</ul>`:'<div class="rien">Aucun mod</div>'}</div>`;
+const total=(L,p)=>{const v=L.reduce((s,[n,q])=>s+(PM[n]?PM[n].v*q:NaN),0);if(!(v>0))return'';const c=v*H.taux.chaos;return`<div class="cout"><b>${L.length>1?'Total : ':'Prix : '}${c<1?nb(c,2)+' c':prix(v)}${p?' '+esc(p):''}</b>${L.length>1?`<span>${L.map(([n,q])=>`${q>1?q+' × ':''}${esc(n)}`).join(', ')}</span>`:''}</div>`};
+const tab=(h,R)=>`<div class="tcw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${R.map(r=>`<tr>${r.map((x,i)=>`<td${i?` data-l="${h[i]}"`:''}>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const V={regles:b=>`<dl class="regl">${b.L.map(([a,x])=>`<div><dt>${esc(a)}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>`,
+recette:b=>`<p class="quand"><b>Quand :</b> ${esc(b.quand)}</p>${total(b.cout,b.par)}<ol class="pas">${b.pas.map((e,i)=>`<li><div class="hd"><span class="num">${i+1}</span>${e.o.length?`<div class="cus">${e.o.map(n=>cu(n)).join('')}</div>`:'<b>Départ</b>'}</div><p>${esc(e.x)}</p>${objet(e.it)}</li>`).join('')}</ol>`,
+orbes:b=>`<p class="quand">${esc(b.p)}</p>`+tab(['Orb','Normal','Greater','Perfect'],b.L.map(([n,g,p])=>[cu(n,1),`tous les mods<br><small>${pr(n)}</small>`,`mods de niveau ${g} et plus<br><small>${pr('Greater '+n)}</small>`,`mods de niveau ${p} et plus<br><small>${pr('Perfect '+n)}</small>`]))+`<p class="quand" style="padding:0 16px 12px">${esc(b.ex[0])} ${b.ex[1].map(([a,v])=>`${esc(a)} <b>${esc(v)}</b>`).join(', ')}.</p>`,
+choix:b=>tab(['Tu as','Fais','Sinon'],b.L.map(([a,x,c])=>[`<b>${esc(a)}</b>`,esc(x),esc(c)])),
+omens:b=>tab(['Je veux','Omen','Avec'],b.L.map(([a,o,e])=>[`<b>${esc(a)}</b>`,o.map(n=>cu(n)).join(''),cu(e)])),
+os:b=>tab(['Objet','Gnawed : objet ilvl 64 maximum','Preserved : tous les ilvl','Ancient : mods de niveau 40 et plus'],b.L.map(([a,o])=>[`<b>${esc(a)}</b>`,...o.map(n=>n?cu(n):'Aucun')]))};
+$('#cnav').innerHTML=U.chap.map(c=>`<a href="#craft-${c.id}" style="--c:${c.c}">${esc(c.n)}</a>`).join('');
+$('#ccorps').innerHTML=U.chap.map(c=>`<section id="craft-${c.id}" style="--c:${c.c}"><h2>${esc(c.n)}</h2>${c.id==='magique'?'<p class="leg2"><span style="--l:#d99a7a">P : préfixe</span><span style="--l:#8ab6d9">S : suffixe</span><span style="--l:#93d17f">Mod ajouté</span><span style="--l:#e2bd70">Mod verrouillé</span><span style="--l:#f3b7e6">Mod d&#39;essence</span><span style="--l:#a6dd6f">Mod de desecration</span></p>':''}${c.blocs.map(b=>`<article class="tu"><h3>${esc(b.t)}</h3>${V[b.type](b)}${b.note?`<p class="nt">${esc(b.note)}</p>`:''}</article>`).join('')}</section>`).join('')
++`<p class="leg">Les objets montrés sont des exemples. Règles recoupées dans plusieurs guides pour la 1.0 : ${U.src.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ')}. Prix : poe.ninja.</p>`}
 /* tuto trade */
 {const U=H.tuto,ol=(L,t='ol')=>`<${t}>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</${t}>`;
 $('#tlien').href=U.lien;

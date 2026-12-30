@@ -1,0 +1,127 @@
+{
+"chap":[
+{"id":"bases","n":"Les bases","c":"#1F5FBF","blocs":[
+ {"type":"regles","t":"À savoir avant de dépenser","L":[
+  ["Magic","2 mods au maximum : 1 préfixe et 1 suffixe."],
+  ["Rare","6 mods au maximum : 3 préfixes et 3 suffixes. Sur un joyau : 2 et 2."],
+  ["Préfixe ou suffixe","Sinistral = préfixe, Dextral = suffixe. Appuie sur Alt en jeu pour voir le côté et le palier de chaque mod."],
+  ["L'ilvl décide des paliers","Un T1 demande souvent une base ilvl 75 à 82. Les valeurs par type d'objet sont dans l'onglet Craft."],
+  ["On ne revient pas en arrière","Aucun orb ne rend un objet Normal. Si c'est raté, on repart d'une autre base."],
+  ["Un seul mod d'essence","Un objet ne porte qu'un mod d'essence ou d'Alloy à la fois. Pareil pour la desecration : un seul mod."]
+ ]},
+ {"type":"orbes","t":"Normal, Greater ou Perfect","p":"Greater et Perfect font la même chose que l'orb normal, mais ils retirent les petits paliers du tirage. Ils ne garantissent pas un T1.","L":[["Orb of Transmutation",44,70],["Orb of Augmentation",44,70],["Regal Orb",35,50],["Exalted Orb",35,50],["Chaos Orb",35,50]],
+  "ex":["Exemple avec Fire Resistance, au pire tu obtiens :",[["Orb normal","+6 %"],["Niveau 35 et plus","+21 %"],["Niveau 44 et plus","+26 %"],["Niveau 50 et plus","+31 %"],["Niveau 70 et plus","+36 %"]]],
+  "note":"Inutile sur un joyau, ses mods n'ont pas de paliers."}
+]},
+{"id":"magique","n":"Objets magiques","c":"#3556A8","blocs":[
+ {"type":"recette","t":"1. Transmute + Augment","quand":"Pour lancer n'importe quel craft. C'est ici que tu cherches tes 2 premiers bons mods.","cout":[["Greater Orb of Transmutation",1],["Greater Orb of Augmentation",1]],"par":"par essai","pas":[
+  {"o":[],"x":"Prends une base Normal du bon type, avec l'ilvl qu'il faut.","it":["n","Boots, ilvl 82",[]]},
+  {"o":["Greater Orb of Transmutation"],"x":"L'objet devient Magic avec 1 mod. Mauvais mod : passe à la base suivante.","it":["m","Boots, ilvl 82",[["P","30% increased Movement Speed","new"]]]},
+  {"o":["Greater Orb of Augmentation"],"x":"Ajoute le 2e mod, toujours du côté libre.","it":["m","Boots, ilvl 82",[["P","30% increased Movement Speed",""],["S","+38% to Fire Resistance","new"]]]}],
+  "note":"Pour viser un T1, passe en Perfect sur une base ilvl 82. Garde les ratés : 3 objets de même base et de même rareté en donnent 1 nouveau au Forgemaster's Bench."},
+ {"type":"recette","t":"2. La boucle Annul / Augment","quand":"Tu as un très bon mod et un mauvais, sur une base qui coûte cher. Sur une base à 1 exalted, reprends plutôt une base neuve.","cout":[["Orb of Annulment",1],["Greater Orb of Augmentation",1]],"par":"par tour","pas":[
+  {"o":[],"x":"Un mod T1 et un mod inutile.","it":["m","Boots, ilvl 82",[["P","35% increased Movement Speed",""],["S","+7 to Strength","bad"]]]},
+  {"o":["Orb of Annulment"],"x":"Enlève un des deux au hasard : 1 chance sur 2 de garder le bon.","it":["m","Boots, ilvl 82",[["P","35% increased Movement Speed",""],["S","Libre","vide"]]]},
+  {"o":["Greater Orb of Augmentation"],"x":"Ajoute un nouveau mod. Recommence jusqu'à avoir 2 bons mods.","it":["m","Boots, ilvl 82",[["P","35% increased Movement Speed",""],["S","+42% to Cold Resistance","new"]]]}],
+  "note":"Omen of Dextral Annulment protège le préfixe à coup sûr, mais il coûte plusieurs divines : seulement pour une base à très gros prix."},
+ {"type":"recette","t":"3. Passer en Rare avec un Regal","quand":"Tes 2 mods sont bons et tu veux garder la place de l'essence pour plus tard.","cout":[["Greater Regal Orb",1]],"par":"","pas":[
+  {"o":[],"x":"2 bons mods. Avec un seul bon mod, continue d'abord la boucle.","it":["m","Boots, ilvl 82",[["P","35% increased Movement Speed",""],["S","+42% to Cold Resistance",""]]]},
+  {"o":["Greater Regal Orb"],"x":"Garde les 2 mods et en ajoute un 3e au hasard.","it":["r","Boots, ilvl 82",[["P","35% increased Movement Speed",""],["P","+105 to maximum Life","new"],["S","+42% to Cold Resistance",""]]]}],
+  "note":"Jamais d'Orb of Alchemy sur un bon Magic : elle efface tes mods et en met 4 au hasard."},
+ {"type":"recette","t":"4. Passer en Rare avec une essence","quand":"Il te manque un mod précis : une résistance, de la vie, de l'Attack Speed. Le plus sûr pour du stuff à porter.","cout":[["Greater Essence of Grounding",1]],"par":"","pas":[
+  {"o":[],"x":"2 bons mods, et le côté du mod voulu.","it":["m","Boots, ilvl 82",[["P","30% increased Movement Speed",""],["S","+38% to Fire Resistance",""]]]},
+  {"o":["Greater Essence of Grounding"],"x":"L'objet devient Rare avec le mod écrit sur l'essence, garanti.","it":["r","Boots, ilvl 82",[["P","30% increased Movement Speed",""],["S","+38% to Fire Resistance",""],["S","+33% to Lightning Resistance","ess"]]]}],
+  "note":"Lesser, normale et Greater vont sur un Magic. Perfect va sur un Rare. Attention : après une essence, plus de Perfect Essence possible tant que ce mod est là."},
+ {"type":"choix","t":"Quelle option choisir ?","L":[
+  ["1 mauvais mod seul","Nouvelle base","ou Augment, puis boucle Annul si la base est chère"],
+  ["1 bon mod seul","Augment",""],
+  ["1 bon et 1 mauvais","Boucle Annul / Augment","ou Regal si l'objet est pour toi"],
+  ["2 bons, un mod précis manque","Greater Essence",""],
+  ["2 bons, craft cher prévu","Perfect Regal","la place de l'essence reste libre"],
+  ["2 mauvais","Orb of Alchemy ou on jette",""]]}
+]},
+{"id":"rares","n":"Objets rares","c":"#8A6000","blocs":[
+ {"type":"recette","t":"1. Fracture + Chaos","quand":"Tu as un mod T1 très recherché et tu veux tout reconstruire autour. Pour les gros budgets.","cout":[["Fracturing Orb",1]],"par":"par essai de fracture, plus les Chaos","pas":[
+  {"o":["Exalted Orb"],"x":"Arrive à exactement 4 mods, avec celui que tu veux garder.","it":["r","Robe, ilvl 82",[["P","108% increased Energy Shield",""],["P","+35 to maximum Life","bad"],["S","+43% to Cold Resistance",""],["S","+12 to Strength","bad"]]]},
+  {"o":["Fracturing Orb"],"x":"Verrouille 1 mod au hasard, pour toujours : 1 chance sur 4. Raté : revends ou repars d'une autre base.","it":["r","Robe, ilvl 82",[["P","108% increased Energy Shield","frac"],["P","+35 to maximum Life","bad"],["S","+43% to Cold Resistance",""],["S","+12 to Strength","bad"]]]},
+  {"o":["Orb of Annulment"],"x":"Enlève des mods jusqu'à n'en garder que 2 : le verrouillé et un autre.","it":["r","Robe, ilvl 82",[["P","108% increased Energy Shield","frac"],["S","+12 to Strength","bad"]]]},
+  {"o":["Chaos Orb"],"x":"Chaque Chaos change alors toujours le même mod. Continue jusqu'à un 2e T1.","it":["r","Robe, ilvl 82",[["P","108% increased Energy Shield","frac"],["S","+44% to Fire Resistance","new"]]]},
+  {"o":["Exalted Orb","Omen of Greater Exaltation"],"x":"Remplis le reste avec des Exalted et les omens, puis une essence ou un os.","it":["r","Robe, ilvl 82",[["P","108% increased Energy Shield","frac"],["P","+93 to maximum Energy Shield","new"],["S","+44% to Fire Resistance",""],["S","+42% to Cold Resistance","new"]]]}],
+  "note":"Fracture à 4 mods, pas plus : à 6 mods tu tombes à 1 chance sur 6. Un mod de desecration ne compte pas dans les 4, donc fracture avant d'utiliser un os. Un objet fracturé ne peut plus être fracturé ni recevoir de Forgemark."},
+ {"type":"recette","t":"2. Perfect Regal","quand":"Tu as un Magic avec 2 T1. Le 3e mod sera de niveau 50 ou plus : tu évites les petits paliers sans payer cher.","cout":[["Perfect Regal Orb",1],["Perfect Exalted Orb",1],["Omen of Sinistral Exaltation",1]],"par":"sans la fracture","pas":[
+  {"o":[],"x":"Pars d'un Magic avec 2 T1. Fais-le avec la boucle Annul, ou achète-le : filtre Rarity Magic sur le trade.","it":["m","Robe, ilvl 82",[["P","108% increased Energy Shield",""],["S","+43% to Cold Resistance",""]]]},
+  {"o":["Perfect Regal Orb"],"x":"Passe en Rare avec un 3e mod de niveau 50 minimum.","it":["r","Robe, ilvl 82",[["P","108% increased Energy Shield",""],["S","+43% to Cold Resistance",""],["S","+34% to Fire Resistance","new"]]]},
+  {"o":["Perfect Exalted Orb","Omen of Sinistral Exaltation"],"x":"Ajoute le 4e mod du côté que tu veux.","it":["r","Robe, ilvl 82",[["P","108% increased Energy Shield",""],["P","+93 to maximum Energy Shield","new"],["S","+43% to Cold Resistance",""],["S","+34% to Fire Resistance",""]]]},
+  {"o":["Fracturing Orb"],"x":"Avec 4 bons mods, la fracture tombe presque toujours bien. Sinon, continue sans.","it":["r","Robe, ilvl 82",[["P","108% increased Energy Shield",""],["P","+93 to maximum Energy Shield","frac"],["S","+43% to Cold Resistance",""],["S","+34% to Fire Resistance",""]]]}],
+  "note":"Greater Regal (niveau 35) suffit pour un objet à porter. Le Perfect vaut le coup sur une base ilvl 80 et plus."},
+ {"type":"recette","t":"3. Perfect Essence","quand":"Ton Rare est bien parti et il lui manque un mod que seule l'essence garantit, comme +2 to Level of all Spell Skills sur une wand.","cout":[["Perfect Essence of Sorcery",1],["Omen of Sinistral Crystallisation",1]],"par":"par essai","pas":[
+  {"o":[],"x":"Garde un seul mauvais mod du côté où ira celui de l'essence.","it":["r","Wand, ilvl 82",[["P","+40 to maximum Mana","bad"],["S","28% increased Cast Speed",""],["S","65% increased Critical Hit Chance for Spells","" ]]]},
+  {"o":["Omen of Sinistral Crystallisation"],"x":"Active l'omen : l'essence ne pourra enlever qu'un préfixe. Dextral pour un suffixe.","it":["r","Wand, ilvl 82",[["P","+40 to maximum Mana","bad"],["S","28% increased Cast Speed",""],["S","65% increased Critical Hit Chance for Spells","" ]]]},
+  {"o":["Perfect Essence of Sorcery"],"x":"Enlève le mauvais préfixe et met le mod garanti.","it":["r","Wand, ilvl 82",[["P","+2 to Level of all Spell Skills","ess"],["S","28% increased Cast Speed",""],["S","65% increased Critical Hit Chance for Spells",""]]]}],
+  "note":"Sans omen, elle enlève un mod au hasard. Les essences spéciales (Hysteria, Horror, Insanity, Delirium) suivent la même règle. Il y a déjà un mod d'essence ? Enlève-le d'abord avec un Annul ou un Chaos."}
+]},
+{"id":"omens","n":"Omens","c":"#7B3FB0","blocs":[
+ {"type":"regles","t":"Comment ça marche","L":[
+  ["Active-le","Clic droit sur l'omen dans ton inventaire. Sans ça, l'orb marche normalement et l'omen ne sert à rien."],
+  ["Une seule fois","Il est consommé par le prochain orb qui correspond."],
+  ["Quand l'utiliser","À la fin, quand il reste un ou deux mods à corriger. Au début, de simples orbs coûtent bien moins cher."]]},
+ {"type":"omens","t":"Je veux… donc j'utilise…","L":[
+  ["Ajouter un préfixe",["Omen of Sinistral Exaltation"],"Exalted Orb"],
+  ["Ajouter un suffixe",["Omen of Dextral Exaltation"],"Exalted Orb"],
+  ["Ajouter 2 mods d'un coup",["Omen of Greater Exaltation"],"Exalted Orb"],
+  ["Favoriser un type de mod sur une bague ou une amulette",["Omen of Catalysing Exaltation"],"Exalted Orb"],
+  ["Enlever un préfixe",["Omen of Sinistral Annulment"],"Orb of Annulment"],
+  ["Enlever un suffixe",["Omen of Dextral Annulment"],"Orb of Annulment"],
+  ["Changer un préfixe",["Omen of Sinistral Erasure"],"Chaos Orb"],
+  ["Changer un suffixe",["Omen of Dextral Erasure"],"Chaos Orb"],
+  ["Changer le mod de plus bas niveau",["Omen of Whittling"],"Chaos Orb"],
+  ["Remplacer un préfixe par celui d'une Perfect Essence",["Omen of Sinistral Crystallisation"],"Perfect Essence of Sorcery"],
+  ["Remplacer un suffixe par celui d'une Perfect Essence",["Omen of Dextral Crystallisation"],"Perfect Essence of Battle"],
+  ["Relancer seulement l'implicite",["Omen of the Blessed"],"Divine Orb"]]},
+ {"type":"regles","t":"Les combos utiles","L":[
+  ["Dextral Exaltation + Greater Exaltation","Un seul Exalted ajoute 2 suffixes. Parfait pour 2 résistances. Avec Sinistral : 2 préfixes."],
+  ["Dextral Erasure + Whittling","Le Chaos change le suffixe de plus bas niveau, sans toucher aux préfixes. Cher, pour le tout dernier mod."],
+  ["Dextral Exaltation + Catalysing Exaltation","Sur une amulette à 20 % de qualité : un suffixe, avec plus de chances du type du Catalyst."],
+  ["Piège de Whittling","Il regarde le niveau du mod, pas son palier. Le Movement Speed à 30 % est niveau 65 : il peut partir avant une résistance T1. Passe la souris sur le mod avec l'omen actif pour voir lequel saute."]]}
+]},
+{"id":"desecration","n":"Desecration","c":"#3F6B1C","blocs":[
+ {"type":"os","t":"Quel os pour quel objet","L":[["Arme et quiver",["Gnawed Jawbone","Preserved Jawbone","Ancient Jawbone"]],["Armure",["Gnawed Rib","Preserved Rib","Ancient Rib"]],["Bague, amulette, ceinture",["Gnawed Collarbone","Preserved Collarbone","Ancient Collarbone"]],["Joyau",[null,"Preserved Cranium",null]]]},
+ {"type":"recette","t":"Ajouter un mod caché et le choisir","quand":"Pour le dernier emplacement de ton Rare : tu choisis entre 3 mods, dont certains n'existent que par desecration.","cout":[["Ancient Rib",1],["Omen of Dextral Necromancy",1],["Omen of Abyssal Echoes",1]],"par":"la version complète","pas":[
+  {"o":["Omen of Dextral Necromancy"],"x":"Choisis le côté : Dextral pour un suffixe, Sinistral pour un préfixe. Inutile si un seul côté est libre.","it":["r","Robe, ilvl 82",[["P","108% increased Energy Shield",""],["P","+93 to maximum Energy Shield",""],["S","+43% to Cold Resistance",""],["S","+44% to Fire Resistance",""],["S","Libre","vide"]]]},
+  {"o":["Ancient Rib"],"x":"Utilise l'os : un mod caché s'ajoute.","it":["r","Robe, ilvl 82",[["P","108% increased Energy Shield",""],["P","+93 to maximum Energy Shield",""],["S","+43% to Cold Resistance",""],["S","+44% to Fire Resistance",""],["S","Mod caché","des"]]]},
+  {"o":["Omen of Abyssal Echoes"],"x":"Va au Well of Souls et choisis 1 mod sur 3. Avec cet omen, tu peux relancer les 3 choix une fois.","it":["r","Robe, ilvl 82",[["P","108% increased Energy Shield",""],["P","+93 to maximum Energy Shield",""],["S","+43% to Cold Resistance",""],["S","+44% to Fire Resistance",""],["S","+26% to Chaos Resistance","des"]]]},
+  {"o":["Omen of Light","Orb of Annulment"],"x":"Rien de bon ? Ce combo enlève seulement le mod de desecration, puis tu recommences. Il coûte cher : compare avec le prix de l'objet.","it":["r","Robe, ilvl 82",[["P","108% increased Energy Shield",""],["P","+93 to maximum Energy Shield",""],["S","+43% to Cold Resistance",""],["S","+44% to Fire Resistance",""],["S","Libre","vide"]]]}],
+  "note":"Objet déjà plein (6 mods) : l'os remplace un mod au hasard. Garde un emplacement libre."},
+ {"type":"regles","t":"Pour aller plus loin","L":[
+  ["Viser un mod d'un seigneur","Sur une arme ou un bijou : Omen of the Liege (Amanamu), of the Sovereign (Ulaman) ou of the Blackblooded (Kurgal)."],
+  ["Choisir le mod remplacé","Essence of the Abyss met une marque à la place d'un mod, et l'os suivant remplace toujours cette marque. Avec un omen de Crystallisation, tu choisis le côté."],
+  ["Bloquer un mauvais mod","Révèle exprès un mod inutile, comme la vie. Il ne peut plus sortir sur ton prochain Exalted. Enlève-le ensuite avec Omen of Light."],
+  ["Omen of Putrefaction","Remplace tous les mods par 6 mods cachés au maximum, et corrompt l'objet. Un pari sur un objet raté."]]}
+]},
+{"id":"exemples","n":"Exemples complets","c":"#B4541A","blocs":[
+ {"type":"recette","t":"Bottes à porter : Movement Speed et 2 ou 3 résistances","quand":"Petit budget. 2 résistances sûres, la 3e est une question de chance.","cout":[["Greater Essence of Grounding",1],["Exalted Orb",3],["Omen of Sinistral Exaltation",1],["Omen of Dextral Exaltation",1]],"par":"sans les bottes de départ","pas":[
+  {"o":[],"x":"Achète des bottes Magic ilvl 82 avec 30 % de Movement Speed et une résistance.","it":["m","Boots",[["P","30% increased Movement Speed",""],["S","+38% to Fire Resistance",""]]]},
+  {"o":["Greater Essence of Grounding"],"x":"L'essence de la résistance qui te manque.","it":["r","Boots",[["P","30% increased Movement Speed",""],["S","+38% to Fire Resistance",""],["S","+33% to Lightning Resistance","ess"]]]},
+  {"o":["Omen of Sinistral Exaltation","Exalted Orb"],"x":"Un préfixe : vie, mana ou défense.","it":["r","Boots",[["P","30% increased Movement Speed",""],["P","+105 to maximum Life","new"],["S","+38% to Fire Resistance",""],["S","+33% to Lightning Resistance","ess"]]]},
+  {"o":["Omen of Dextral Exaltation","Exalted Orb"],"x":"Le dernier suffixe, avec de la chance une résistance. Puis un dernier Exalted.","it":["r","Boots",[["P","30% increased Movement Speed",""],["P","+105 to maximum Life",""],["P","+60 to maximum Mana","new"],["S","+38% to Fire Resistance",""],["S","+33% to Lightning Resistance","ess"],["S","+29% to Cold Resistance","new"]]]}],
+  "note":"Finis par la qualité (Armourer's Scrap) et une rune de résistance (Artificer's Orb pour l'emplacement)."},
+ {"type":"recette","t":"Wand de caster avec +2 aux Spell Skills","quand":"Budget moyen, pour jouer ou pour vendre.","cout":[["Greater Orb of Transmutation",1],["Greater Orb of Augmentation",1],["Greater Regal Orb",1],["Omen of Dextral Exaltation",1],["Omen of Sinistral Crystallisation",1],["Perfect Essence of Sorcery",1],["Omen of Sinistral Exaltation",2],["Exalted Orb",3]],"par":"un passage complet","pas":[
+  {"o":["Greater Orb of Transmutation","Greater Orb of Augmentation"],"x":"Wand ilvl 81 et plus : cherche un bon suffixe, l'idéal est Cast Speed.","it":["m","Wand",[["P","+40 to maximum Mana","bad"],["S","28% increased Cast Speed","new"]]]},
+  {"o":["Greater Regal Orb"],"x":"Regal et pas essence : la place du mod d'essence doit rester libre.","it":["r","Wand",[["P","+40 to maximum Mana","bad"],["S","28% increased Cast Speed",""],["S","65% increased Critical Hit Chance for Spells","new"]]]},
+  {"o":["Omen of Dextral Exaltation","Exalted Orb"],"x":"Remplis les suffixes. Garde un seul préfixe, mauvais.","it":["r","Wand",[["P","+40 to maximum Mana","bad"],["S","28% increased Cast Speed",""],["S","65% increased Critical Hit Chance for Spells",""],["S","Suffixe au hasard","new"]]]},
+  {"o":["Omen of Sinistral Crystallisation","Perfect Essence of Sorcery"],"x":"Le mauvais préfixe devient +2 to Level of all Spell Skills.","it":["r","Wand",[["P","+2 to Level of all Spell Skills","ess"],["S","28% increased Cast Speed",""],["S","65% increased Critical Hit Chance for Spells",""],["S","Suffixe au hasard",""]]]},
+  {"o":["Omen of Sinistral Exaltation","Exalted Orb"],"x":"Remplis les 2 derniers préfixes, ou garde-en un pour un Preserved Jawbone.","it":["r","Wand",[["P","+2 to Level of all Spell Skills","ess"],["P","92% increased Spell Damage","new"],["P","+140 to maximum Mana","new"],["S","28% increased Cast Speed",""],["S","65% increased Critical Hit Chance for Spells",""],["S","Suffixe au hasard",""]]]}],
+  "note":"Finis par la qualité avec Arcanist's Etcher, puis une rune."}
+]},
+{"id":"erreurs","n":"Erreurs à éviter","c":"#A3211A","blocs":[
+ {"type":"regles","t":"Ce qui coûte cher pour rien","L":[
+  ["Une base trop basse","Des orbs Perfect sur une base ilvl 60 : les meilleurs mods ne peuvent pas sortir."],
+  ["Un os avant la fracture","Le mod de desecration ne compte pas dans les 4 mods de la Fracturing Orb."],
+  ["Une essence puis une Perfect Essence","La deuxième est refusée tant que le mod de la première est là."],
+  ["Des Chaos sans mod verrouillé","Chaque Chaos peut enlever ton meilleur mod. Fracture d'abord, ou active un omen."],
+  ["Vaal Orb trop tôt","Un objet corrompu ne se crafte plus. C'est toujours la dernière étape, après la qualité et les runes."],
+  ["Craft plus cher que l'achat","Avant de commencer, cherche l'objet fini sur le trade. S'il coûte moins que ton craft, achète-le."]]}
+]}
+],
+"src":[["Conquest Capped","https://conquestcapped.com/guides/path-of-exile-2/crafting/"],["PoE2 Crafting","https://poe2crafting.com/guides"],["Path of Exile 2 Guide","https://pathofexile2guide.com/crafting-guide/"],["Guides Factory","https://guides-factory.com/guides/poe2-body-armour-crafting-guide"],["Bugfree","https://bugfree.gg/guides/poe2-crafting-tricks-1-0"],["Metabot","https://metabot.gg/en/path-of-exile-2/guides/crafting-guide"]]
+}

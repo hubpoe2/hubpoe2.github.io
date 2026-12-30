@@ -107,7 +107,7 @@ for g,F in (('Runes et Soul Cores',('Runes','SoulCores')),('Idols',('Idols',)),(
     aide['obj'].append([g,sorted((x for x in n if V.get(x,0)>=1 and x!='Divine Orb'),key=lambda x:-V[x])])
 aide['chance']=[[b,n] for b,n in (('Utility Belt','Mageblood'),('Heavy Belt','Headhunter'),('Tribal Mask','The Vertex'),('Leather Vest','The Wanderer'),('Sacred Focus','Rathpith Globe'),('Silver Charm','The Fall of the Axe')) if n in V]
 aide['ico']={k:icone(n) for k,n in {**{x:x for x in ('Orb of Annulment','Chaos Orb','Exalted Orb','Regal Orb','Orb of Alchemy','Orb of Chance','Divine Orb','Vaal Orb')},'Essence ou Alloy':'Essence of Horror',"Desecration (os d'Abyss)":'Ancient Jawbone'}.items() if n in P}
-hub['aide']=aide;hub['nav']['aide']=icone('Omen of Answered Prayers')
+hub['craft']=json.load(open(S+'/tutocraft.json'));hub['nav']['craft']=icone('Fracturing Orb');hub['aide']=aide;hub['nav']['aide']=icone('Omen of Answered Prayers')
 if os.environ.get('HUB_SITE'): hub['site']=1   # version GitHub Pages
 hub['tuto']=json.load(open(S+'/tuto.json'));hub['nav']['tuto']=icone('Scroll of Wisdom',None)
 o=open(S+'/modele.html').read()

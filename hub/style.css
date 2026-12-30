@@ -7,7 +7,7 @@ body{background:#161310 url(img/pierre.webp) 0 0/512px;min-height:100vh}
 :focus-visible{outline-color:#ffd98a}
 :is(h1,#marque,#haut){font-family:var(--ci)!important;font-weight:700!important;color:#e2bd70!important;text-shadow:0 2px 6px #000}
 :is(h2,h3,h4){font-family:var(--sc)!important}
-.home>h2,#tcorps section>h2,#mcorps h2{color:#e2bd70;text-shadow:0 1px 4px #000}
+.home>h2,.tcorps section>h2,#mcorps h2{color:#e2bd70;text-shadow:0 1px 4px #000}
 .uniq{color:#ee9650}
 /* menu */
 #cote{background:linear-gradient(90deg,#0a0807b0,#0a080760 60%,#0a0807d0),#161310 url(img/pierre.webp) 0 0/512px;border-right:2px solid #6b5229;box-shadow:inset -5px 0 0 #0a0807,inset -6px 0 0 #3f3220,6px 0 22px #000a;scrollbar-color:#6b5229 transparent}
@@ -23,8 +23,8 @@ body{background:#161310 url(img/pierre.webp) 0 0/512px;min-height:100vh}
 .vue>header>*{max-width:min(68ch,70%)!important}
 #v-accueil>header{--art:url(img/zarokh-the-temporal.webp);padding-block:38px 46px}#v-accueil>header>*{max-width:690px!important}
 #v-regex>header{--art:url(img/olroth-origin-of-the-fall.webp);--feu:#5a4312}#v-boss>header{--art:url(img/xesht-we-that-are-one.webp);--feu:#5c1a2a}#v-farm>header{--art:url(img/the-king-in-the-mists.webp);--feu:#22405a}
-#v-memo>header{--art:url(img/medved-the-fallen-seer.webp);--feu:#4a3a28}#v-aide>header{--art:url(img/the-bodach.webp);--feu:#3c4a2a}#v-tuto>header{--art:url(img/the-trialmaster.webp);--feu:#6a3a10}#v-cat>header{--art:url(img/count-geonor.webp);--feu:color-mix(in srgb,var(--c,#5a3a18) 60%,#000)}
-:is(#v-regex,#v-boss,#v-farm,#v-memo,#v-aide,#v-tuto,#v-cat)>header{padding-block:30px 26px!important;min-height:158px}
+#v-memo>header{--art:url(img/medved-the-fallen-seer.webp);--feu:#4a3a28}#v-aide>header{--art:url(img/the-bodach.webp);--feu:#3c4a2a}#v-tuto>header{--art:url(img/the-trialmaster.webp);--feu:#6a3a10}#v-craft>header{--art:url(img/doryani-royal-thaumaturge.webp);--feu:#5a3a12}#v-cat>header{--art:url(img/count-geonor.webp);--feu:color-mix(in srgb,var(--c,#5a3a18) 60%,#000)}
+:is(#v-regex,#v-boss,#v-farm,#v-memo,#v-aide,#v-tuto,#v-craft,#v-cat)>header{padding-block:30px 26px!important;min-height:158px}
 #v-accueil>header,#v-cat>header{border-bottom:2px solid #7d6233;box-shadow:0 1px 0 #000,0 3px 0 #3f3220,0 10px 24px #000a}
 .vue>nav{background:#100d0af5!important;border-block:1px solid #3f3220;border-bottom:2px solid #7d6233!important;box-shadow:0 1px 0 #000,0 3px 0 #3f3220,0 10px 24px #000a}
 /* accueil */
@@ -56,9 +56,9 @@ body{background:#161310 url(img/pierre.webp) 0 0/512px;min-height:100vh}
 #recap a{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 26%,#110e0b),#110e0b)!important;border:1px solid #3f3220}#recap a:hover{border-color:#c79f52}#recap .rg{color:#ffe6ae}
 #mcorps tbody td,#mcorps tbody th,.mduo .mods{background:#13100deb}.mtab tbody th{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 62%,#0a0807),color-mix(in srgb,var(--c) 28%,#0d0a08))!important}
 /* boutons */
-:is(#fmeca button,#mtypes a,#tnav a,#v-regex nav :is(a,button),#v-boss nav :is(button,select,a),.btn,.copy,#mvue button,#avue button,.demo button){border:1px solid #0a0807;box-shadow:inset 0 0 0 1px #ffffff24,inset 0 1px 0 1px #ffffff1c,inset 0 -14px 16px #0006;text-shadow:0 1px 3px #000}
-:is(#fmeca button,#mtypes a,#tnav a,#v-boss #bosses a,#v-regex #sec a,.copy,.re .btn,.btn.vers){background:color-mix(in srgb,var(--c,#3a3024) 66%,#0d0a08)}#recap .mc{background:color-mix(in srgb,var(--c) 66%,#0d0a08)}
-:is(#fmeca button,#mtypes a,#tnav a,#v-regex nav :is(a,button),#v-boss nav :is(button,a),.btn,.copy):hover{filter:brightness(1.22)}
+:is(#fmeca button,#mtypes a,.tnav a,#v-regex nav :is(a,button),#v-boss nav :is(button,select,a),.btn,.copy,#mvue button,#avue button,.demo button){border:1px solid #0a0807;box-shadow:inset 0 0 0 1px #ffffff24,inset 0 1px 0 1px #ffffff1c,inset 0 -14px 16px #0006;text-shadow:0 1px 3px #000}
+:is(#fmeca button,#mtypes a,.tnav a,#v-boss #bosses a,#v-regex #sec a,.copy,.re .btn,.btn.vers){background:color-mix(in srgb,var(--c,#3a3024) 66%,#0d0a08)}#recap .mc{background:color-mix(in srgb,var(--c) 66%,#0d0a08)}
+:is(#fmeca button,#mtypes a,.tnav a,#v-regex nav :is(a,button),#v-boss nav :is(button,a),.btn,.copy):hover{filter:brightness(1.22)}
 :is(#fmeca,#mvue,#avue,.demo,#v-boss nav) button[aria-pressed=true],#mtypes a[aria-current],#v-regex nav a[aria-current],.btn.or,#pliste button.plus,#v-regex .copy.ok{background:linear-gradient(#efce88,#a97d38)!important;color:#1a1208!important;text-shadow:none!important}
 .btn.pale{background:none;box-shadow:none;border-color:transparent}
 :is(#mq,#aq,#v-boss nav input){background:#0a0807;color:#f3e8d2;border:1px solid var(--br);box-shadow:inset 0 2px 8px #000}
